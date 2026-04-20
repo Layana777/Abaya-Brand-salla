@@ -1,0 +1,121 @@
+{#
+  ============================================================================
+  FAQ Page — الأسئلة الشائعة
+  ============================================================================
+#}
+{% extends 'layouts/master.twig' %}
+
+{% block page_name %}faq{% endblock %}
+{% block body_class %}lay-page-faq{% endblock %}
+
+{% block title %}{{ trans('faq.page_title') | default('الأسئلة الشائعة') }} — {{ store.name }}{% endblock %}
+
+{% block content %}
+
+  <section class="lay-info-page" style="padding:var(--lay-space-16,4rem) var(--lay-space-6,1.5rem);max-width:900px;margin:0 auto;">
+
+    {# ── Header ─────────────────────────────────────────────── #}
+    <header style="text-align:center;margin-bottom:var(--lay-space-12,3rem);">
+      <p class="lay-section-label">{{ trans('faq.subtitle') | default('نجيب على استفساراتك') }}</p>
+      <h1 style="font-family:'Playfair Display',serif;font-size:clamp(1.75rem,4vw,2.75rem);font-weight:600;color:#0a0a0a;margin-bottom:var(--lay-space-4,1rem);">
+        {{ trans('faq.page_title') | default('الأسئلة الشائعة') }}
+      </h1>
+      <div class="lay-divider lay-divider--center"></div>
+    </header>
+
+    {# ── FAQ Accordion ──────────────────────────────────────── #}
+    <div class="lay-faq-list">
+
+      {# Question 1 — Open by default #}
+      <div class="lay-faq-item is-open">
+        <button class="lay-faq-item__question" type="button">
+          {{ trans('faq.q1') | default('كيف أختار المقاس المناسب؟') }}
+        </button>
+        <div class="lay-faq-item__answer">
+          <p>{{ trans('faq.a1') | default('نوفر دليل مقاسات مفصّل في صفحة كل منتج. ننصحك بأخذ قياسات الصدر والكتف والطول ومقارنتها بجدول المقاسات. إذا كنتِ مترددة بين مقاسين، ننصح باختيار المقاس الأكبر لراحة أفضل. يمكنكِ أيضاً التواصل معنا عبر الواتساب وسنساعدك في اختيار المقاس المثالي.') }}</p>
+        </div>
+      </div>
+
+      {# Question 2 #}
+      <div class="lay-faq-item">
+        <button class="lay-faq-item__question" type="button">
+          {{ trans('faq.q2') | default('ما هي سياسة الاستبدال والاسترجاع؟') }}
+        </button>
+        <div class="lay-faq-item__answer">
+          <p>{{ trans('faq.a2') | default('يمكنكِ استبدال المنتج خلال ٧ أيام من تاريخ الاستلام بشرط أن يكون بحالته الأصلية مع بطاقة السعر. نقبل الاسترجاع خلال ٣ أيام من الاستلام ويُعاد المبلغ بنفس طريقة الدفع الأصلية خلال ٥-١٠ أيام عمل. لا يشمل ذلك المنتجات المخفضة أو المصممة حسب الطلب.') }}</p>
+        </div>
+      </div>
+
+      {# Question 3 #}
+      <div class="lay-faq-item">
+        <button class="lay-faq-item__question" type="button">
+          {{ trans('faq.q3') | default('كم تستغرق عملية الشحن؟') }}
+        </button>
+        <div class="lay-faq-item__answer">
+          <p>{{ trans('faq.a3') | default('الشحن داخل مدينة الرياض يستغرق ١-٢ يوم عمل. الشحن لباقي مناطق المملكة يستغرق ٣-٥ أيام عمل. الشحن الدولي يستغرق ٧-١٤ يوم عمل حسب الدولة. سنرسل لكِ رقم التتبع فور شحن الطلب عبر رسالة نصية والبريد الإلكتروني.') }}</p>
+        </div>
+      </div>
+
+      {# Question 4 #}
+      <div class="lay-faq-item">
+        <button class="lay-faq-item__question" type="button">
+          {{ trans('faq.q4') | default('هل يوجد شحن مجاني؟') }}
+        </button>
+        <div class="lay-faq-item__answer">
+          <p>{{ trans('faq.a4') | default('نعم، نوفر شحن مجاني لجميع الطلبات داخل المملكة العربية السعودية التي تتجاوز قيمتها ٣٠٠ ر.س. للطلبات الأقل من ذلك، تُحتسب رسوم شحن ثابتة بقيمة ٣٠ ر.س.') }}</p>
+        </div>
+      </div>
+
+      {# Question 5 #}
+      <div class="lay-faq-item">
+        <button class="lay-faq-item__question" type="button">
+          {{ trans('faq.q5') | default('ما هي طرق الدفع المتاحة؟') }}
+        </button>
+        <div class="lay-faq-item__answer">
+          <p>{{ trans('faq.a5') | default('نقبل الدفع عبر بطاقات الائتمان (فيزا وماستركارد)، مدى، Apple Pay، تحويل بنكي، والدفع عند الاستلام (متوفر داخل الرياض فقط). جميع عمليات الدفع الإلكتروني مؤمّنة ومشفّرة بالكامل.') }}</p>
+        </div>
+      </div>
+
+      {# Question 6 #}
+      <div class="lay-faq-item">
+        <button class="lay-faq-item__question" type="button">
+          {{ trans('faq.q6') | default('هل يمكنني تتبع طلبي؟') }}
+        </button>
+        <div class="lay-faq-item__answer">
+          <p>{{ trans('faq.a6') | default('بالتأكيد! بعد شحن طلبك ستصلك رسالة تحتوي على رقم التتبع ورابط مباشر لمتابعة حالة الشحنة. يمكنكِ أيضاً تتبع طلبك من خلال صفحة "حسابي" في الموقع بإدخال رقم الطلب.') }}</p>
+        </div>
+      </div>
+
+      {# Question 7 #}
+      <div class="lay-faq-item">
+        <button class="lay-faq-item__question" type="button">
+          {{ trans('faq.q7') | default('هل المنتجات أصلية؟') }}
+        </button>
+        <div class="lay-faq-item__answer">
+          <p>{{ trans('faq.a7') | default('جميع منتجاتنا مصممة ومصنوعة بالكامل من قِبل فريق لاي لاين. نستخدم أقمشة فاخرة مستوردة من أرقى المصانع العالمية، ونشرف على كل مرحلة من مراحل الإنتاج لضمان أعلى مستويات الجودة. كل قطعة تأتي مع بطاقة أصالة تحمل الرقم التسلسلي.') }}</p>
+        </div>
+      </div>
+
+      {# Question 8 #}
+      <div class="lay-faq-item">
+        <button class="lay-faq-item__question" type="button">
+          {{ trans('faq.q8') | default('كيف أتواصل مع خدمة العملاء؟') }}
+        </button>
+        <div class="lay-faq-item__answer">
+          <p>{{ trans('faq.a8') | default('يمكنكِ التواصل معنا عبر عدة قنوات: واتساب على الرقم 0551234567 (الأسرع)، البريد الإلكتروني hello@layline.com، أو من خلال نموذج التواصل في صفحة "تواصلي معنا". فريق خدمة العملاء متاح يومياً من ٩ صباحاً حتى ٩ مساءً.') }}</p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.querySelectorAll('.lay-faq-item__question').forEach(q => {
+  q.addEventListener('click', () => q.parentElement.classList.toggle('is-open'));
+});
+</script>
+{% endblock %}

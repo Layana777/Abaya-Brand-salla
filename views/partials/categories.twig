@@ -1,0 +1,114 @@
+{#
+  ============================================================================
+  Categories — التصنيفات
+  ============================================================================
+  عرض التصنيفات الرئيسية في شبكة مع صور وروابط
+  ============================================================================
+#}
+<section class="lay-categories">
+  <div class="lay-categories__container">
+
+    {# ── Section Header ───────────────────────────────────── #}
+    <header class="lay-categories__header">
+      <p class="lay-section-label">
+        {{ trans('categories.label') | default('تصفحي') }}
+      </p>
+      <h2 class="lay-categories__heading">
+        {{ trans('categories.heading') | default('التصنيفات') }}
+      </h2>
+      <div class="lay-divider lay-divider--center"></div>
+    </header>
+
+    {# ── Categories Grid ──────────────────────────────────── #}
+    {% set categories = salla.category.getAll() %}
+
+    {% if categories and categories|length > 0 %}
+      <div class="lay-categories__grid">
+        {% for category in categories %}
+          <a href="{{ category.url }}" class="lay-categories__card">
+            <div class="lay-categories__card-media">
+              <img
+                src="{{ category.image | default(asset('images/category-placeholder.jpg')) }}"
+                alt="{{ category.name }}"
+                class="lay-categories__card-image"
+                loading="lazy"
+                width="480"
+                height="600"
+              >
+              <div class="lay-categories__card-overlay"></div>
+            </div>
+            <div class="lay-categories__card-info">
+              <h3 class="lay-categories__card-title">{{ category.name }}</h3>
+              {% if category.products_count is defined %}
+                <span class="lay-categories__card-count">
+                  {{ category.products_count }} {{ trans('categories.products') | default('منتج') }}
+                </span>
+              {% endif %}
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      {# Static Fallback #}
+      <div class="lay-categories__grid">
+        <a href="{{ url('products.index') }}" class="lay-categories__card">
+          <div class="lay-categories__card-media">
+            <img
+              src="{{ asset('images/category-abayas.jpg') }}"
+              alt="{{ trans('categories.abayas') | default('عبايات') }}"
+              class="lay-categories__card-image"
+              loading="lazy"
+              width="480"
+              height="600"
+            >
+            <div class="lay-categories__card-overlay"></div>
+          </div>
+          <div class="lay-categories__card-info">
+            <h3 class="lay-categories__card-title">
+              {{ trans('categories.abayas') | default('عبايات') }}
+            </h3>
+          </div>
+        </a>
+
+        <a href="{{ url('products.index') }}" class="lay-categories__card">
+          <div class="lay-categories__card-media">
+            <img
+              src="{{ asset('images/category-essentials.jpg') }}"
+              alt="{{ trans('categories.essentials') | default('أساسيات') }}"
+              class="lay-categories__card-image"
+              loading="lazy"
+              width="480"
+              height="600"
+            >
+            <div class="lay-categories__card-overlay"></div>
+          </div>
+          <div class="lay-categories__card-info">
+            <h3 class="lay-categories__card-title">
+              {{ trans('categories.essentials') | default('أساسيات') }}
+            </h3>
+          </div>
+        </a>
+
+        <a href="{{ url('products.index') }}" class="lay-categories__card">
+          <div class="lay-categories__card-media">
+            <img
+              src="{{ asset('images/category-new.jpg') }}"
+              alt="{{ trans('categories.new_arrivals') | default('وصل حديثاً') }}"
+              class="lay-categories__card-image"
+              loading="lazy"
+              width="480"
+              height="600"
+            >
+            <div class="lay-categories__card-overlay"></div>
+          </div>
+          <div class="lay-categories__card-info">
+            <h3 class="lay-categories__card-title">
+              {{ trans('categories.new_arrivals') | default('وصل حديثاً') }}
+            </h3>
+          </div>
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</section>

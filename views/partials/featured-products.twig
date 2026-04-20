@@ -1,0 +1,49 @@
+{#
+  ============================================================================
+  Featured Products — المنتجات المميزة
+  ============================================================================
+  يجلب أحدث/أبرز المنتجات من متجر سلة ديناميكياً.
+  في React الأصلي كانت منتجات ثابتة (2 منتج) — الآن ديناميكية من Salla API.
+  ============================================================================
+#}
+<section id="featured-products" class="lay-products">
+  <div class="lay-products__container">
+
+    {# الترويسة #}
+    <header class="lay-products__header">
+      <p class="lay-section-label">
+        {{ trans('products.label') | default('المجموعة') }}
+      </p>
+      <h2 class="lay-products__heading">
+        {{ trans('products.heading') | default('قطع مميزة') }}
+      </h2>
+      <div class="lay-divider lay-divider--center"></div>
+    </header>
+
+    {# شبكة المنتجات #}
+    {% set featured = salla.product.getAll({ limit: 4, sort_by: 'featured' }) %}
+
+    {% if featured and featured|length > 0 %}
+      <div class="lay-products__grid">
+        {% for product in featured %}
+          {% include 'components/product-card.twig' with { product: product } %}
+        {% endfor %}
+      </div>
+    {% else %}
+      {# حالة فارغة - محتوى احتياطي #}
+      <div class="lay-products__empty">
+        <p>{{ trans('products.coming_soon') | default('قريباً — مجموعتنا الأولى في الطريق') }}</p>
+      </div>
+    {% endif %}
+
+    {# زر عرض الكل #}
+    {% if featured and featured|length >= 4 %}
+      <div class="lay-products__footer">
+        <a href="{{ url('products.index') }}" class="lay-btn lay-btn--outline">
+          {{ trans('products.view_all') | default('عرض المجموعة كاملة') }}
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</section>

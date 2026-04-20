@@ -1,0 +1,27 @@
+{#
+  ============================================================================
+  Language Switcher — مبدّل اللغة
+  ============================================================================
+  يستخدم Salla's built-in language switcher
+  ============================================================================
+#}
+<div class="lay-lang-wrapper">
+  {% if store.languages and store.languages|length > 1 %}
+    {% for lang in store.languages %}
+      {% if lang.code != store.language %}
+        <a
+          href="{{ url('language.switch', { code: lang.code }) }}"
+          class="lay-lang"
+          rel="alternate"
+          hreflang="{{ lang.code }}"
+          aria-label="Switch to {{ lang.name }}"
+        >
+          {{ lang.name }}
+        </a>
+      {% endif %}
+    {% endfor %}
+  {% else %}
+    {# Fallback بسيط #}
+    <span class="lay-lang">{{ store.language | upper }}</span>
+  {% endif %}
+</div>

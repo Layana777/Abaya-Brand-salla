@@ -1,0 +1,58 @@
+{#
+  ============================================================================
+  Register Page — صفحة إنشاء حساب
+  ============================================================================
+#}
+{% extends 'layouts/master.twig' %}
+
+{% block page_name %}register{% endblock %}
+{% block body_class %}lay-page-register{% endblock %}
+
+{% block title %}{{ trans('auth.register_title') | default('إنشاء حساب جديد') }} — {{ store.name }}{% endblock %}
+
+{% block content %}
+<section class="lay-auth">
+  <div class="lay-auth__card">
+    <img src="{{ asset('images/logo-icon.svg') }}" alt="{{ store.name }}" class="lay-auth__logo" width="60" height="60">
+    <h1 class="lay-auth__title">{{ trans('auth.register_title') | default('إنشاء حساب جديد') }}</h1>
+    <p class="lay-auth__subtitle">{{ trans('auth.register_subtitle') | default('انضمي لعائلة لاي لاين') }}</p>
+
+    <form class="lay-form" method="post" action="{{ url('customer.register') }}">
+      <div class="lay-form-row">
+        <div class="lay-form-group">
+          <label class="lay-form-label" for="reg-first">{{ trans('auth.first_name') | default('الاسم الأول') }}</label>
+          <input type="text" id="reg-first" name="first_name" class="lay-form-input" placeholder="{{ trans('auth.first_name_placeholder') | default('لينا') }}" required>
+        </div>
+        <div class="lay-form-group">
+          <label class="lay-form-label" for="reg-last">{{ trans('auth.last_name') | default('اسم العائلة') }}</label>
+          <input type="text" id="reg-last" name="last_name" class="lay-form-input" placeholder="{{ trans('auth.last_name_placeholder') | default('المطوع') }}" required>
+        </div>
+      </div>
+      <div class="lay-form-group">
+        <label class="lay-form-label" for="reg-email">{{ trans('auth.email') | default('البريد الإلكتروني') }}</label>
+        <input type="email" id="reg-email" name="email" class="lay-form-input" placeholder="example@email.com" required>
+      </div>
+      <div class="lay-form-group">
+        <label class="lay-form-label" for="reg-phone">{{ trans('auth.phone') | default('رقم الجوال') }}</label>
+        <input type="tel" id="reg-phone" name="phone" class="lay-form-input" placeholder="05xxxxxxxx" required>
+      </div>
+      <div class="lay-form-group">
+        <label class="lay-form-label" for="reg-password">{{ trans('auth.password') | default('كلمة المرور') }}</label>
+        <input type="password" id="reg-password" name="password" class="lay-form-input" placeholder="••••••••" required>
+      </div>
+      <div class="lay-form-group">
+        <label class="lay-form-label" for="reg-confirm">{{ trans('auth.confirm_password') | default('تأكيد كلمة المرور') }}</label>
+        <input type="password" id="reg-confirm" name="password_confirmation" class="lay-form-input" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="lay-btn lay-btn--primary lay-btn--block">
+        {{ trans('auth.register_btn') | default('إنشاء الحساب') }}
+      </button>
+    </form>
+
+    <p class="lay-auth__footer">
+      {{ trans('auth.have_account') | default('عندك حساب؟') }}
+      <a href="{{ url('customer.login') }}">{{ trans('auth.login_link') | default('تسجيل الدخول') }}</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

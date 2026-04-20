@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAY LINE — لوحة التحكم بالتصميم</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Kufi+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/styles/app.css">
+  <link rel="stylesheet" href="preview-styles.css">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Kufi Arabic', sans-serif;
+      background: #1a1a1a;
+      color: #e0e0e0;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .lay-toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: #2d6a4f;
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-family: 'Noto Kufi Arabic', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      z-index: 9999;
+      opacity: 0;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .lay-toast.is-visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .lay-admin {
+      display: flex;
+      height: 100vh;
+      direction: rtl;
+    }
+
+    .lay-admin__sidebar {
+      width: 320px;
+      min-width: 320px;
+      background: #111;
+      border-left: 1px solid #2a2a2a;
+      height: 100vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lay-admin__sidebar::-webkit-scrollbar { width: 4px; }
+    .lay-admin__sidebar::-webkit-scrollbar-track { background: #111; }
+    .lay-admin__sidebar::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+
+    .lay-admin__header {
+      padding: 24px 20px;
+      border-bottom: 1px solid #2a2a2a;
+      text-align: center;
+    }
+
+    .lay-admin__logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #F5F1EA;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      direction: ltr;
+    }
+
+    .lay-admin__title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #e0e0e0;
+      margin-top: 12px;
+    }
+
+    .lay-admin__subtitle {
+      font-size: 12px;
+      color: #777;
+      margin-top: 4px;
+      font-weight: 300;
+    }
+
+    .lay-admin__sections {
+      flex: 1;
+      padding: 8px 0;
+    }
+
+    .lay-admin__section {
+      border-bottom: 1px solid #1e1e1e;
+    }
+
+    .lay-admin__section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s;
+    }
+
+    .lay-admin__section-header:hover {
+      background: #1a1a1a;
+    }
+
+    .lay-admin__section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ccc;
+    }
+
+    .lay-admin__section-icon {
+      font-size: 10px;
+      color: #666;
+      transition: transform 0.2s;
+    }
+
+    .lay-admin__section.is-open .lay-admin__section-icon {
+      transform: rotate(90deg);
+    }
+
+    .lay-admin__section-body {
+      padding: 0 20px 16px;
+    }
+
+    .lay-admin__field {
+      margin-bottom: 14px;
+    }
+
+    .lay-admin__field:last-child {
+      margin-bottom: 0;
+    }
+
+    .lay-admin__label {
+      display: block;
+      font-size: 12px;
+      color: #999;
+      margin-bottom: 6px;
+      font-weight: 400;
+    }
+
+    .lay-admin__color-field {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+
+    .lay-admin__color-field input[type="color"] {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      background: none;
+      padding: 0;
+    }
+
+    .lay-admin__color-field input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    .lay-admin__color-field input[type="color"]::-webkit-color-swatch { border: 1px solid #333; border-radius: 4px; }
+
+    .lay-admin__color-hex {
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      color: #888;
+      direction: ltr;
+    }
+
+    .lay-admin__select {
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 6px;
+      padding: 10px 12px;
+      color: #e0e0e0;
+      font-family: 'Noto Kufi Arabic', sans-serif;
+      font-size: 12px;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23666'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: 12px center;
+    }
+
+    .lay-admin__select:focus {
+      outline: none;
+      border-color: #380e0f;
+    }
+
+    .lay-admin__range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lay-admin__range-wrap input[type="range"] {
+      flex: 1;
+      appearance: none;
+      height: 4px;
+      background: #2a2a2a;
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .lay-admin__range-wrap input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #380e0f;
+      border: 2px solid #5a2020;
+      cursor: pointer;
+    }
+
+    .lay-admin__range-value {
+      font-size: 11px;
+      color: #888;
+      min-width: 36px;
+      text-align: center;
+      font-family: 'Courier New', monospace;
+      direction: ltr;
+    }
+
+    .lay-admin__toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+    }
+
+    .lay-admin__toggle-label {
+      font-size: 12px;
+      color: #bbb;
+    }
+
+    .lay-toggle__switch {
+      width: 40px;
+      height: 22px;
+      background: #333;
+      border-radius: 11px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.3s;
+      flex-shrink: 0;
+    }
+
+    .lay-toggle__switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 16px;
+      height: 16px;
+      background: #888;
+      border-radius: 50%;
+      transition: all 0.3s;
+    }
+
+    .lay-toggle__switch.is-on {
+      background: #380e0f;
+    }
+
+    .lay-toggle__switch.is-on::after {
+      right: calc(100% - 19px);
+      background: #F5F1EA;
+    }
+
+    .lay-admin__text-input {
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 6px;
+      padding: 10px 12px;
+      color: #e0e0e0;
+      font-family: 'Noto Kufi Arabic', sans-serif;
+      font-size: 12px;
+    }
+
+    .lay-admin__text-input:focus {
+      outline: none;
+      border-color: #380e0f;
+    }
+
+    .lay-admin__file-input {
+      width: 100%;
+      background: #1a1a1a;
+      border: 2px dashed #2a2a2a;
+      border-radius: 6px;
+      padding: 20px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      position: relative;
+    }
+
+    .lay-admin__file-input:hover {
+      border-color: #380e0f;
+    }
+
+    .lay-admin__file-icon {
+      font-size: 24px;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    .lay-admin__file-text {
+      font-size: 11px;
+      color: #777;
+    }
+
+    .lay-admin__file-input input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .lay-admin__footer {
+      padding: 16px 20px;
+      border-top: 1px solid #2a2a2a;
+      display: flex;
+      gap: 10px;
+    }
+
+    .lay-admin__btn {
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 4px;
+      font-family: 'Noto Kufi Arabic', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lay-admin__btn--primary {
+      background: #380e0f;
+      color: #F5F1EA;
+    }
+
+    .lay-admin__btn--primary:hover {
+      background: #4a1415;
+    }
+
+    .lay-admin__btn--outline {
+      background: transparent;
+      color: #999;
+      border: 1px solid #333;
+    }
+
+    .lay-admin__btn--outline:hover {
+      border-color: #555;
+      color: #ccc;
+    }
+
+    .lay-admin__preview {
+      flex: 1;
+      background: #222;
+      position: relative;
+    }
+
+    .lay-admin__preview iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<div class="lay-toast lay-toast--success" id="admin-toast">تم حفظ التغييرات بنجاح</div>
+
+<div class="lay-admin">
+
+  <aside class="lay-admin__sidebar">
+
+    <div class="lay-admin__header">
+      <div class="lay-admin__logo">LAY LINE</div>
+      <div class="lay-admin__title">لوحة التحكم بالتصميم</div>
+      <div class="lay-admin__subtitle">تخصيص الهوية البصرية</div>
+    </div>
+
+    <div class="lay-admin__sections">
+
+      <!-- الألوان -->
+      <div class="lay-admin__section is-open">
+        <div class="lay-admin__section-header">
+          <span class="lay-admin__section-title">الألوان</span>
+          <span class="lay-admin__section-icon">◀</span>
+        </div>
+        <div class="lay-admin__section-body">
+
+          <div class="lay-admin__field">
+            <label class="lay-admin__label">اللون الأساسي</label>
+            <div class="lay-admin__color-field">
+              <input type="color" value="#380e0f" data-var="--lay-burgundy">
+              <span class="lay-admin__color-hex">#380e0f</span>
+            </div>
+          </div>
+
+          <div class="lay-admin__field">
+            <label class="lay-admin__label">لون الخلفية</label>
+            <div class="lay-admin__color-field">
+              <input type="color" value="#F5F1EA" data-var="--lay-color-accent">
+              <span class="lay-admin__color-hex">#F5F1EA</span>
+            </div>
+          </div>
+
+          <div class="lay-admin__field">
+            <label class="lay-admin__label">لون النص</label>
+            <div class="lay-admin__color-field">
+              <input type="color" value="#0a0a0a" data-var="--lay-color-text">
+              <span class="lay-admin__color-hex">#0a0a0a</span>
+            </div>
+          </div>
+
+          <div class="lay-admin__field">
+            <label class="lay-admin__label">لون الأزرار</label>
+            <div class="lay-admin__color-field">
+              <input type="color" value="#380e0f" data-var="--lay-btn-bg">
+              <span class="lay-admin__color-hex">#380e0f</span>
+            </div>
+          </div>
+
+          <div class="lay-admin__field">
+            <label class="lay-admin__label">لون التمييز</label>
+            <div class="lay-admin__color-field">
+              <input type="color" value="#b8935a" data-var="--lay-color-highlight">
+              <span class="lay-admin__color-hex">#b8935a</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- الخطوط -->
+      <div class="lay-admin__section is-open">
+        <div class="lay-admin__section-header">
+          <span class="lay-admin__section-title">الخطوط</span>
+          <span class="lay-admin__section-icon">◀</span>
+        </div>
+        <div class="lay-admin__section-body">
+
+          <div class="lay-admin__field">
+            <label class="lay-admin__label">خط العناوين</label>
+            <select class="lay-admin__select">
+              <option value="Playfair Display" selected>Playfair Display</option>
+              <option value="Cormorant Garamond">Cormorant Garamond</option>
+              <option value="Georgia">Georgia</option>
+            </select>
+          </div>
+
+          <div class="lay-admin__field">
+            <label class="lay-admin__label">خط النص العربي</label>
+            <select class="lay-admin__select">
+              <option value="Noto Kufi Arabic" selected>Noto Kufi Arabic</option>
+              <option value="Tajawal">Tajawal</option>
+              <option value="Cairo">Cairo</option>
+            </select>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- الأزرار -->
+      <div class="lay-admin__section is-open">
+        <div class="lay-admin__section-header">
+          <span class="lay-admin__section-title">الأزرار</span>
+          <span class="lay-admin__section-icon">◀</span>
+        </div>
+        <div class="lay-admin__section-body">
+
+          <div class="lay-admin__field">
+            <label class="lay-admin__label">شكل الأزرار (Border Radius)</label>
+            <div class="lay-admin__range-wrap">
+              <input type="range" min="0" max="20" value="0" data-unit="px">
+              <span class="lay-admin__range-value">0px</span>
+            </div>
+          </div>
+
+          <div class="lay-admin__field">
+            <label class="lay-admin__label">حجم الأزرار</label>
+            <select class="lay-admin__select">
+              <option value="small">صغير</option>
+              <option value="medium" selected>متوسط</option>
+              <option value="large">كبير</option>
+            </select>
+          </div>
+
+          <div class="lay-admin__field">
+            <div class="lay-admin__toggle-row">
+              <span class="lay-admin__toggle-label">ظل الأزرار</span>
+              <div class="lay-toggle__switch"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- المسافات -->
+      <div class="lay-admin__section is-open">
+        <div class="lay-admin__section-header">
+          <span class="lay-admin__section-title">المسافات</span>
+          <span class="lay-admin__section-icon">◀</span>
+        </div>
+        <div class="lay-admin__section-body">
+
+          <div class="lay-admin__field">
+            <label class="lay-admin__label">المسافات بين الأقسام</label>
+            <div class="lay-admin__range-wrap">
+              <input type="range" min="40" max="120" value="80" data-unit="px">
+              <span class="lay-admin__range-value">80px</span>
+            </div>
+          </div>
+
+          <div class="lay-admin__field">
+            <label class="lay-admin__label">المسافات الداخلية</label>
+            <div class="lay-admin__range-wrap">
+              <input type="range" min="16" max="48" value="24" data-unit="px">
+              <span class="lay-admin__range-value">24px</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- الظلال -->
+      <div class="lay-admin__section is-open">
+        <div class="lay-admin__section-header">
+          <span class="lay-admin__section-title">الظلال</span>
+          <span class="lay-admin__section-icon">◀</span>
+        </div>
+        <div class="lay-admin__section-body">
+
+          <div class="lay-admin__field">
+            <div class="lay-admin__toggle-row">
+              <span class="lay-admin__toggle-label">ظل البطاقات</span>
+              <div class="lay-toggle__switch is-on"></div>
+            </div>
+          </div>
+
+          <div class="lay-admin__field">
+            <label class="lay-admin__label">قوة الظل</label>
+            <div class="lay-admin__range-wrap">
+              <input type="range" min="0" max="30" value="8" data-unit="">
+              <span class="lay-admin__range-value">8</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- أقسام الصفحة الرئيسية -->
+      <div class="lay-admin__section is-open">
+        <div class="lay-admin__section-header">
+          <span class="lay-admin__section-title">أقسام الصفحة الرئيسية</span>
+          <span class="lay-admin__section-icon">◀</span>
+        </div>
+        <div class="lay-admin__section-body">
+
+          <div class="lay-admin__toggle-row">
+            <span class="lay-admin__toggle-label">قسم العروض</span>
+            <div class="lay-toggle__switch is-on"></div>
+          </div>
+
+          <div class="lay-admin__toggle-row">
+            <span class="lay-admin__toggle-label">قسم التصنيفات</span>
+            <div class="lay-toggle__switch is-on"></div>
+          </div>
+
+          <div class="lay-admin__toggle-row">
+            <span class="lay-admin__toggle-label">قسم قصة البراند</span>
+            <div class="lay-toggle__switch is-on"></div>
+          </div>
+
+          <div class="lay-admin__toggle-row">
+            <span class="lay-admin__toggle-label">قسم المنتجات المميزة</span>
+            <div class="lay-toggle__switch is-on"></div>
+          </div>
+
+          <div class="lay-admin__toggle-row">
+            <span class="lay-admin__toggle-label">قسم لماذا نحن</span>
+            <div class="lay-toggle__switch is-on"></div>
+          </div>
+
+          <div class="lay-admin__toggle-row">
+            <span class="lay-admin__toggle-label">قسم انستقرام</span>
+            <div class="lay-toggle__switch is-on"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- النصوص -->
+      <div class="lay-admin__section is-open">
+        <div class="lay-admin__section-header">
+          <span class="lay-admin__section-title">النصوص</span>
+          <span class="lay-admin__section-icon">◀</span>
+        </div>
+        <div class="lay-admin__section-body">
+
+          <div class="lay-admin__field">
+            <label class="lay-admin__label">شعار البطل</label>
+            <input type="text" class="lay-admin__text-input" value="أناقة في كل خط">
+          </div>
+
+          <div class="lay-admin__field">
+            <label class="lay-admin__label">نص زر البطل</label>
+            <input type="text" class="lay-admin__text-input" value="تسوقي الآن">
+          </div>
+
+        </div>
+      </div>
+
+      <!-- الصور -->
+      <div class="lay-admin__section is-open">
+        <div class="lay-admin__section-header">
+          <span class="lay-admin__section-title">الصور</span>
+          <span class="lay-admin__section-icon">◀</span>
+        </div>
+        <div class="lay-admin__section-body">
+
+          <div class="lay-admin__field">
+            <label class="lay-admin__label">صورة البانر</label>
+            <div class="lay-admin__file-input">
+              <div class="lay-admin__file-icon">&#128247;</div>
+              <div class="lay-admin__file-text">اسحبي الصورة هنا أو انقري للاختيار</div>
+              <input type="file" accept="image/*">
+            </div>
+          </div>
+
+          <div class="lay-admin__field">
+            <label class="lay-admin__label">صورة قصة البراند</label>
+            <div class="lay-admin__file-input">
+              <div class="lay-admin__file-icon">&#128247;</div>
+              <div class="lay-admin__file-text">اسحبي الصورة هنا أو انقري للاختيار</div>
+              <input type="file" accept="image/*">
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="lay-admin__footer">
+      <button class="lay-admin__btn lay-admin__btn--primary" data-save>حفظ التغييرات</button>
+      <button class="lay-admin__btn lay-admin__btn--outline" data-reset>إعادة الافتراضي</button>
+    </div>
+
+  </aside>
+
+  <main class="lay-admin__preview">
+    <iframe src="preview.html" id="preview-frame"></iframe>
+  </main>
+
+</div>
+
+<script>
+(function() {
+  // Section collapse/expand
+  document.querySelectorAll('.lay-admin__section-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const section = header.parentElement;
+      section.classList.toggle('is-open');
+      const body = section.querySelector('.lay-admin__section-body');
+      if (body) {
+        body.style.display = section.classList.contains('is-open') ? '' : 'none';
+      }
+    });
+  });
+
+  // Toggle switches
+  document.querySelectorAll('.lay-toggle__switch').forEach(sw => {
+    sw.addEventListener('click', () => sw.classList.toggle('is-on'));
+  });
+
+  // Live color update
+  const iframe = document.getElementById('preview-frame');
+
+  document.querySelectorAll('input[type="color"]').forEach(input => {
+    const hexDisplay = input.parentElement.querySelector('.lay-admin__color-hex');
+
+    input.addEventListener('input', () => {
+      if (hexDisplay) {
+        hexDisplay.textContent = input.value;
+      }
+      const prop = input.dataset.var;
+      if (prop && iframe.contentDocument) {
+        iframe.contentDocument.documentElement.style.setProperty(prop, input.value);
+      }
+    });
+  });
+
+  // Range values display
+  document.querySelectorAll('input[type="range"]').forEach(range => {
+    const display = range.nextElementSibling;
+    if (display && display.classList.contains('lay-admin__range-value')) {
+      range.addEventListener('input', () => {
+        display.textContent = range.value + (range.dataset.unit || 'px');
+      });
+    }
+  });
+
+  // Save button
+  document.querySelector('[data-save]')?.addEventListener('click', () => {
+    const toast = document.getElementById('admin-toast');
+    if (toast) {
+      toast.classList.add('is-visible');
+      setTimeout(() => toast.classList.remove('is-visible'), 3000);
+    }
+  });
+
+  // Reset button
+  document.querySelector('[data-reset]')?.addEventListener('click', () => {
+    if (confirm('هل تريد إعادة جميع الإعدادات للقيم الافتراضية؟')) {
+      location.reload();
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

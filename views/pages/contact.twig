@@ -1,0 +1,126 @@
+{#
+  ============================================================================
+  Contact Page — تواصلي معنا
+  ============================================================================
+#}
+{% extends 'layouts/master.twig' %}
+
+{% block page_name %}contact{% endblock %}
+{% block body_class %}lay-page-contact{% endblock %}
+
+{% block title %}{{ trans('contact.page_title') | default('تواصلي معنا') }} — {{ store.name }}{% endblock %}
+
+{% block content %}
+
+  <section class="lay-info-page" style="padding:var(--lay-space-16,4rem) var(--lay-space-6,1.5rem);max-width:1100px;margin:0 auto;">
+
+    {# ── Header ─────────────────────────────────────────────── #}
+    <header style="text-align:center;margin-bottom:var(--lay-space-12,3rem);">
+      <p class="lay-section-label">{{ trans('contact.subtitle') | default('نسعد بتواصلك') }}</p>
+      <h1 style="font-family:'Playfair Display',serif;font-size:clamp(1.75rem,4vw,2.75rem);font-weight:600;color:#0a0a0a;margin-bottom:var(--lay-space-4,1rem);">
+        {{ trans('contact.page_title') | default('تواصلي معنا') }}
+      </h1>
+      <div class="lay-divider lay-divider--center"></div>
+    </header>
+
+    {# ── Two-Column Layout ──────────────────────────────────── #}
+    <div class="lay-contact-layout" style="display:grid;grid-template-columns:1fr 1.5fr;gap:var(--lay-space-12,3rem);align-items:start;">
+
+      {# ── Contact Info ───────────────────────────────────── #}
+      <div class="lay-contact-info" style="display:flex;flex-direction:column;gap:var(--lay-space-8,2rem);">
+
+        <div class="lay-contact-info__item">
+          <h3 style="font-family:'Noto Kufi Arabic',sans-serif;font-weight:600;font-size:1rem;color:#380e0f;margin-bottom:var(--lay-space-2,0.5rem);">
+            {{ trans('contact.email_label') | default('البريد الإلكتروني') }}
+          </h3>
+          <a href="mailto:{{ store.email }}" style="color:#0a0a0a;text-decoration:none;font-family:'Noto Kufi Arabic',sans-serif;font-size:0.95rem;">
+            {{ store.email }}
+          </a>
+        </div>
+
+        <div class="lay-contact-info__item">
+          <h3 style="font-family:'Noto Kufi Arabic',sans-serif;font-weight:600;font-size:1rem;color:#380e0f;margin-bottom:var(--lay-space-2,0.5rem);">
+            {{ trans('contact.phone_label') | default('الجوال') }}
+          </h3>
+          <a href="tel:{{ theme.settings.phone_number }}" style="color:#0a0a0a;text-decoration:none;font-family:'Noto Kufi Arabic',sans-serif;font-size:0.95rem;direction:ltr;display:inline-block;">
+            {{ theme.settings.phone_number }}
+          </a>
+        </div>
+
+        <div class="lay-contact-info__item">
+          <h3 style="font-family:'Noto Kufi Arabic',sans-serif;font-weight:600;font-size:1rem;color:#380e0f;margin-bottom:var(--lay-space-2,0.5rem);">
+            {{ trans('contact.whatsapp_label') | default('واتساب') }}
+          </h3>
+          <a href="https://wa.me/{{ theme.settings.whatsapp_number }}" target="_blank" rel="noopener noreferrer" style="color:#0a0a0a;text-decoration:none;font-family:'Noto Kufi Arabic',sans-serif;font-size:0.95rem;direction:ltr;display:inline-block;">
+            {{ theme.settings.whatsapp_number }}
+          </a>
+        </div>
+
+        <div class="lay-contact-info__item">
+          <h3 style="font-family:'Noto Kufi Arabic',sans-serif;font-weight:600;font-size:1rem;color:#380e0f;margin-bottom:var(--lay-space-2,0.5rem);">
+            {{ trans('contact.hours_label') | default('ساعات العمل') }}
+          </h3>
+          <p style="color:#0a0a0a;font-family:'Noto Kufi Arabic',sans-serif;font-size:0.95rem;">
+            {{ trans('contact.hours_value') | default('٩ص - ٩م') }}
+          </p>
+        </div>
+
+      </div>
+
+      {# ── Contact Form ───────────────────────────────────── #}
+      <form class="lay-form" style="display:flex;flex-direction:column;gap:var(--lay-space-5,1.25rem);">
+
+        <div class="lay-form__group">
+          <label for="contact-name" style="font-family:'Noto Kufi Arabic',sans-serif;font-size:0.875rem;font-weight:500;color:#0a0a0a;display:block;margin-bottom:var(--lay-space-2,0.5rem);">
+            {{ trans('contact.form_name') | default('الاسم') }}
+          </label>
+          <input type="text" id="contact-name" name="name" required
+                 placeholder="{{ trans('contact.form_name_placeholder') | default('اسمك الكريم') }}"
+                 style="width:100%;padding:0.75rem 1rem;border:1px solid #d9d4cb;border-radius:4px;font-family:'Noto Kufi Arabic',sans-serif;font-size:0.9rem;background:#fff;color:#0a0a0a;">
+        </div>
+
+        <div class="lay-form__group">
+          <label for="contact-email" style="font-family:'Noto Kufi Arabic',sans-serif;font-size:0.875rem;font-weight:500;color:#0a0a0a;display:block;margin-bottom:var(--lay-space-2,0.5rem);">
+            {{ trans('contact.form_email') | default('البريد الإلكتروني') }}
+          </label>
+          <input type="email" id="contact-email" name="email" required
+                 placeholder="{{ trans('contact.form_email_placeholder') | default('example@email.com') }}" dir="ltr"
+                 style="width:100%;padding:0.75rem 1rem;border:1px solid #d9d4cb;border-radius:4px;font-family:'Noto Kufi Arabic',sans-serif;font-size:0.9rem;background:#fff;color:#0a0a0a;text-align:right;">
+        </div>
+
+        <div class="lay-form__group">
+          <label for="contact-subject" style="font-family:'Noto Kufi Arabic',sans-serif;font-size:0.875rem;font-weight:500;color:#0a0a0a;display:block;margin-bottom:var(--lay-space-2,0.5rem);">
+            {{ trans('contact.form_subject') | default('الموضوع') }}
+          </label>
+          <select id="contact-subject" name="subject" required
+                  style="width:100%;padding:0.75rem 1rem;border:1px solid #d9d4cb;border-radius:4px;font-family:'Noto Kufi Arabic',sans-serif;font-size:0.9rem;background:#fff;color:#0a0a0a;">
+            <option value="" disabled selected>{{ trans('contact.form_subject_placeholder') | default('اختاري الموضوع') }}</option>
+            <option value="order">{{ trans('contact.subject_order') | default('استفسار عن طلب') }}</option>
+            <option value="product">{{ trans('contact.subject_product') | default('استفسار عن منتج') }}</option>
+            <option value="return">{{ trans('contact.subject_return') | default('استبدال أو استرجاع') }}</option>
+            <option value="complaint">{{ trans('contact.subject_complaint') | default('شكوى') }}</option>
+            <option value="suggestion">{{ trans('contact.subject_suggestion') | default('اقتراح') }}</option>
+            <option value="other">{{ trans('contact.subject_other') | default('أخرى') }}</option>
+          </select>
+        </div>
+
+        <div class="lay-form__group">
+          <label for="contact-message" style="font-family:'Noto Kufi Arabic',sans-serif;font-size:0.875rem;font-weight:500;color:#0a0a0a;display:block;margin-bottom:var(--lay-space-2,0.5rem);">
+            {{ trans('contact.form_message') | default('الرسالة') }}
+          </label>
+          <textarea id="contact-message" name="message" required rows="6"
+                    placeholder="{{ trans('contact.form_message_placeholder') | default('اكتبي رسالتك هنا...') }}"
+                    style="width:100%;padding:0.75rem 1rem;border:1px solid #d9d4cb;border-radius:4px;font-family:'Noto Kufi Arabic',sans-serif;font-size:0.9rem;background:#fff;color:#0a0a0a;resize:vertical;"></textarea>
+        </div>
+
+        <button type="submit" class="lay-btn lay-btn--primary" style="align-self:flex-start;">
+          {{ trans('contact.form_submit') | default('إرسال') }}
+        </button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{#
+  ============================================================================
+  Brand Story — قصتنا
+  ============================================================================
+  قسم About Us بتخطيط عمودين: صورة + نص
+  ============================================================================
+#}
+<section id="brand-story" class="lay-brand-story">
+  <div class="lay-brand-story__container">
+
+    {# الصورة #}
+    <div class="lay-brand-story__media">
+      <img
+        src="{{ asset('images/about-image.jpg') }}"
+        alt="{{ trans('about.image_alt') | default('أزياء عبايات أنيقة') }}"
+        class="lay-brand-story__image"
+        loading="lazy"
+        width="800"
+        height="1024"
+      >
+    </div>
+
+    {# النص #}
+    <div class="lay-brand-story__text">
+      <p class="lay-section-label">
+        {{ trans('about.label') | default('قصتنا') }}
+      </p>
+
+      <h2 class="lay-brand-story__heading">
+        {{ trans('about.heading') | default('حيث تلتقي البساطة بالأناقة') }}
+      </h2>
+
+      <div class="lay-divider"></div>
+
+      <p class="lay-brand-story__paragraph">
+        {{ trans('about.paragraph1') | default('وُلدت لاي لاين من رؤية لإعادة تعريف الأناقة العصرية. كل عباءة في مجموعتنا مصممة بعناية للاحتفاء بجمال البساطة — خطوط نظيفة، أقمشة فاخرة، وقصّات كلاسيكية ترافقك في كل لحظة من يومك.') }}
+      </p>
+
+      <p class="lay-brand-story__paragraph">
+        {{ trans('about.paragraph2') | default('نؤمن بأن الفخامة الحقيقية تكمن في التفاصيل: ثقل القماش، دقة كل غرزة، والثقة الهادئة التي تمنحها قطعنا.') }}
+      </p>
+    </div>
+
+  </div>
+</section>

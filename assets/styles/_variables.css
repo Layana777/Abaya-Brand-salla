@@ -1,0 +1,90 @@
+/* ============================================================================
+   LAY LINE — Design Tokens
+   ============================================================================
+   جميع متغيرات الهوية البصرية في مكان واحد
+   ============================================================================ */
+
+:root {
+  /* ── ألوان العلامة ─────────────────────────────────────────── */
+  --lay-burgundy:       #380e0f;   /* العنابي الداكن — الأساسي */
+  --lay-burgundy-soft:  #5a1c1e;   /* عنابي فاتح للتدرجات */
+  --lay-ivory:          #F5F1EA;   /* العاجي — الخلفية الدافئة */
+  --lay-ivory-soft:     #EDE8DF;   /* آيفوري أعمق للبطاقات */
+  --lay-black:          #0a0a0a;   /* أسود للنصوص */
+  --lay-white:          #ffffff;
+  --lay-gray-100:       #f7f5f2;
+  --lay-gray-300:       #d9d4cb;
+  --lay-gray-500:       #8a8680;
+  --lay-gray-700:       #4a4640;
+  --lay-red:            #c94442;   /* لشارة التخفيض فقط */
+
+  /* ── ألوان دلالية (قابلة للتخصيص من إعدادات سلة) ─────────── */
+  --lay-color-primary:    var(--lay-burgundy);
+  --lay-color-accent:     var(--lay-ivory);
+  --lay-color-text:       var(--lay-black);
+  --lay-color-text-muted: var(--lay-gray-700);
+  --lay-color-text-light: rgba(255, 255, 255, 0.7);
+  --lay-color-border:     var(--lay-gray-300);
+  --lay-color-surface:    var(--lay-white);
+
+  /* ── الخطوط ───────────────────────────────────────────────── */
+  --lay-font-serif: 'Playfair Display', 'Georgia', 'Cormorant Garamond', serif;
+  --lay-font-body:  'Cormorant Garamond', 'Georgia', serif;
+  --lay-font-ar:    'Noto Kufi Arabic', 'Tajawal', sans-serif;
+
+  /* ── المقاسات ─────────────────────────────────────────────── */
+  --lay-fs-xs:    0.75rem;   /* 12px */
+  --lay-fs-sm:    0.875rem;  /* 14px */
+  --lay-fs-base:  1rem;      /* 16px */
+  --lay-fs-md:    1.125rem;  /* 18px */
+  --lay-fs-lg:    1.25rem;   /* 20px */
+  --lay-fs-xl:    1.5rem;    /* 24px */
+  --lay-fs-2xl:   1.875rem;  /* 30px */
+  --lay-fs-3xl:   2.25rem;   /* 36px */
+  --lay-fs-4xl:   3rem;      /* 48px */
+  --lay-fs-5xl:   4rem;      /* 64px */
+
+  /* ── المسافات ─────────────────────────────────────────────── */
+  --lay-space-1:  0.25rem;
+  --lay-space-2:  0.5rem;
+  --lay-space-3:  0.75rem;
+  --lay-space-4:  1rem;
+  --lay-space-6:  1.5rem;
+  --lay-space-8:  2rem;
+  --lay-space-12: 3rem;
+  --lay-space-16: 4rem;
+  --lay-space-24: 6rem;
+  --lay-space-32: 8rem;
+
+  /* ── تتبع الأحرف (Letter-spacing) ────────────────────────── */
+  --lay-tracking-tight:  -0.02em;
+  --lay-tracking-normal: 0;
+  --lay-tracking-wide:   0.1em;
+  --lay-tracking-wider:  0.2em;
+  --lay-tracking-widest: 0.3em;
+  --lay-tracking-xxx:    0.35em;
+
+  /* ── Radius ─────────────────────────────────────────────── */
+  --lay-radius-none: 0;
+  --lay-radius-sm:   0.125rem;
+  --lay-radius-md:   0.25rem;
+  --lay-radius-full: 9999px;
+
+  /* ── Transitions ────────────────────────────────────────── */
+  --lay-ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --lay-ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --lay-duration:    500ms;
+  --lay-duration-fast: 250ms;
+  --lay-duration-slow: 700ms;
+
+  /* ── Layout ─────────────────────────────────────────────── */
+  --lay-container:      1200px;
+  --lay-container-md:   1024px;
+  --lay-container-sm:   768px;
+  --lay-header-height:  72px;
+
+  /* ── Z-index ────────────────────────────────────────────── */
+  --lay-z-dropdown: 100;
+  --lay-z-sticky:   200;
+  --lay-z-modal:    300;
+}

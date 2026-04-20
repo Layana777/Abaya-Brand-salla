@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سلة التسوق | LAY LINE</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Kufi+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles/app.css">
+  <link rel="stylesheet" href="preview-styles.css">
+  <style>.preview-placeholder{background:linear-gradient(135deg,#EDE8DF,#d9d4cb);display:flex;align-items:center;justify-content:center;color:#8a8680;font-family:'Noto Kufi Arabic',sans-serif;font-size:.875rem}</style>
+</head>
+<body class="lay-body" data-page="cart">
+  <a href="#main-content" class="lay-skip-link">تخطي إلى المحتوى</a>
+
+  <!-- HEADER -->
+  <header class="lay-header" data-scroll="top"><div class="lay-header__container">
+    <a href="preview.html" class="lay-header__logo"><img src="assets/images/logo-icon.svg" alt="LAY LINE" width="44" height="44"></a>
+    <nav class="lay-header__nav"><ul class="lay-header__menu">
+      <li><a href="preview.html" class="lay-header__link">الرئيسية</a></li>
+      <li><a href="preview-products.html" class="lay-header__link">المتجر</a></li>
+      <li><a href="preview-about.html" class="lay-header__link">عنّا</a></li>
+      <li><a href="preview-contact.html" class="lay-header__link">تواصلي</a></li>
+    </ul></nav>
+    <div class="lay-header__actions">
+      <a href="#" class="lay-lang">EN</a>
+      <button type="button" class="lay-header__icon-btn" onclick="window.location='preview-search.html'" aria-label="بحث"><svg class="lay-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg></button>
+      <a href="preview-account.html" class="lay-header__icon-btn" aria-label="حسابي"><svg class="lay-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg></a>
+      <a href="preview-cart.html" class="lay-header__icon-btn lay-header__cart" aria-label="السلة"><svg class="lay-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg><span class="lay-header__cart-count">2</span></a>
+      <button type="button" class="lay-header__burger" data-menu-toggle><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="lay-mobile-menu" data-mobile-menu><nav><ul class="lay-mobile-menu__list">
+    <li><a href="preview.html">الرئيسية</a></li><li><a href="preview-products.html">المتجر</a></li><li><a href="preview-about.html">عنّا</a></li><li><a href="preview-contact.html">تواصلي</a></li><li><a href="preview-account.html">حسابي</a></li>
+  </ul></nav></div></header>
+
+  <main id="main-content" class="lay-main" style="background:var(--lay-ivory);">
+
+    <!-- Steps Progress -->
+    <div style="padding:var(--lay-space-8) var(--lay-space-6) 0;">
+      <div class="lay-steps">
+        <div class="lay-step is-active"><span class="lay-step__num">١</span><span class="lay-step__label">السلة</span></div>
+        <span class="lay-step__line"></span>
+        <div class="lay-step"><span class="lay-step__num">٢</span><span class="lay-step__label">الدفع</span></div>
+        <span class="lay-step__line"></span>
+        <div class="lay-step"><span class="lay-step__num">٣</span><span class="lay-step__label">التأكيد</span></div>
+      </div>
+    </div>
+
+    <section class="lay-section" style="padding-top:var(--lay-space-6);">
+      <div class="lay-container">
+
+        <div class="lay-page-header">
+          <h1 class="lay-page-header__title">سلتك</h1>
+          <p class="lay-page-header__subtitle">٢ قطعة في سلتك</p>
+        </div>
+
+        <div class="lay-checkout__layout">
+
+          <!-- Cart Items -->
+          <div>
+            <div style="background:var(--lay-white);border:1px solid var(--lay-color-border);">
+
+              <!-- Item 1 -->
+              <div class="lay-cart-item">
+                <div class="lay-cart-item__image">
+                  <img src="assets/images/abaya-black.jpg" alt="عباءة الليل الهادئ" onerror="this.outerHTML='<div class=\'preview-placeholder\' style=\'width:100%;height:100%\'>صورة</div>';">
+                </div>
+                <div class="lay-cart-item__details">
+                  <div class="lay-cart-item__info">
+                    <a href="preview-product.html" class="lay-cart-item__name">عباءة الليل الهادئ</a>
+                    <p class="lay-cart-item__meta">المقاس: S &nbsp;&middot;&nbsp; اللون: أسود</p>
+                  </div>
+                  <div class="lay-cart-item__actions">
+                    <div class="lay-quantity">
+                      <button type="button" class="lay-quantity__btn" onclick="let i=this.nextElementSibling;i.value=Math.max(1,+i.value-1)">-</button>
+                      <input type="number" class="lay-quantity__input" value="1" min="1" max="10">
+                      <button type="button" class="lay-quantity__btn" onclick="let i=this.previousElementSibling;i.value=Math.min(10,+i.value+1)">+</button>
+                    </div>
+                    <p class="lay-cart-item__price">٤٥٠ ر.س</p>
+                    <button type="button" class="lay-cart-item__remove" aria-label="حذف المنتج" onclick="this.closest('.lay-cart-item').style.display='none'">
+                      <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="lay-cart-item">
+                <div class="lay-cart-item__image">
+                  <img src="assets/images/abaya-burgundy.jpg" alt="عباءة الخط العنابي" onerror="this.outerHTML='<div class=\'preview-placeholder\' style=\'width:100%;height:100%\'>صورة</div>';">
+                </div>
+                <div class="lay-cart-item__details">
+                  <div class="lay-cart-item__info">
+                    <a href="preview-product.html" class="lay-cart-item__name">عباءة الخط العنابي</a>
+                    <p class="lay-cart-item__meta">المقاس: M &nbsp;&middot;&nbsp; اللون: عنابي</p>
+                  </div>
+                  <div class="lay-cart-item__actions">
+                    <div class="lay-quantity">
+                      <button type="button" class="lay-quantity__btn" onclick="let i=this.nextElementSibling;i.value=Math.max(1,+i.value-1)">-</button>
+                      <input type="number" class="lay-quantity__input" value="1" min="1" max="10">
+                      <button type="button" class="lay-quantity__btn" onclick="let i=this.previousElementSibling;i.value=Math.min(10,+i.value+1)">+</button>
+                    </div>
+                    <p class="lay-cart-item__price">٤٨٠ ر.س</p>
+                    <button type="button" class="lay-cart-item__remove" aria-label="حذف المنتج" onclick="this.closest('.lay-cart-item').style.display='none'">
+                      <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Shipping info bar -->
+            <div class="lay-shipping-info" style="margin-top:var(--lay-space-4);">
+              <div class="lay-shipping-info__item">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0H6.375m11.25-3V6.75a1.125 1.125 0 0 0-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h.75"/></svg>
+                <span>شحن مجاني للطلبات فوق ٣٠٠ ر.س</span>
+              </div>
+              <div class="lay-shipping-info__item">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
+                <span>إمكانية الاستبدال خلال ١٤ يوم</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Summary -->
+          <div class="lay-order-summary">
+            <h2 class="lay-order-summary__title">ملخص الطلب</h2>
+
+            <div class="lay-order-summary__row">
+              <span>المجموع الفرعي</span>
+              <span>٩٣٠ ر.س</span>
+            </div>
+            <div class="lay-order-summary__row lay-order-summary__row--discount">
+              <span>الخصم (LAYLINE20)</span>
+              <span>- ٧٠ ر.س</span>
+            </div>
+            <div class="lay-order-summary__row">
+              <span>الشحن</span>
+              <span style="color:var(--lay-green);font-weight:500;">مجاني</span>
+            </div>
+
+            <!-- Coupon -->
+            <div class="lay-coupon">
+              <input type="text" class="lay-coupon__input lay-form-input" placeholder="كود الخصم" value="LAYLINE20">
+              <button type="button" class="lay-btn lay-btn--primary lay-coupon__btn" onclick="alert('تم تطبيق الكوبون!')">تطبيق</button>
+            </div>
+
+            <div style="height:1px;background:var(--lay-color-border);margin:var(--lay-space-4) 0;"></div>
+
+            <div class="lay-order-summary__row lay-order-summary__row--total">
+              <span>الإجمالي</span>
+              <span>٨٦٠ ر.س</span>
+            </div>
+
+            <div style="margin-top:var(--lay-space-6);display:flex;flex-direction:column;gap:var(--lay-space-3);">
+              <a href="preview-checkout.html" class="lay-btn lay-btn--primary lay-btn--lg lay-btn--full">إتمام الشراء</a>
+              <a href="preview-products.html" class="lay-btn lay-btn--outline lay-btn--full">متابعة التسوق</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="lay-footer"><div class="lay-footer__container">
+    <img src="assets/images/logo-icon-white.svg" alt="LAY LINE" class="lay-footer__logo" width="80" height="80" onerror="this.outerHTML='<span style=&quot;font-family:Playfair Display;font-size:2rem;color:#fff&quot;>L</span>';">
+    <p class="lay-footer__brand-name">LAY LINE</p>
+    <nav class="lay-footer__social"><a href="https://instagram.com/liya.line" target="_blank" class="lay-footer__link">انستقرام</a><a href="https://wa.me/966551234567" target="_blank" rel="noopener noreferrer" class="lay-footer__link">واتساب</a><a href="mailto:hello@layline.com" class="lay-footer__link">البريد الإلكتروني</a></nav>
+    <div class="lay-divider lay-divider--center lay-divider--subtle"></div>
+    <p class="lay-footer__copy">&copy; 2026 LAY LINE. جميع الحقوق محفوظة.</p>
+    <p class="lay-footer__made">صُنع بكل حب <span class="lay-footer__heart">&#9829;</span></p>
+  </div></footer>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

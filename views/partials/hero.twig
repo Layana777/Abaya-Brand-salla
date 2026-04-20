@@ -1,0 +1,49 @@
+{#
+  ============================================================================
+  Hero Section — الشاشة الأولى
+  ============================================================================
+  شاشة كاملة بخلفية عنابية، شعار LAY LINE، وعبارة تعريفية
+  ============================================================================
+#}
+<section class="lay-hero">
+
+  {# اللغة في الزاوية #}
+  <div class="lay-hero__lang">
+    {% include 'components/language-switcher.twig' %}
+  </div>
+
+  <div class="lay-hero__content">
+
+    {# الشعار الكامل (SVG للجودة العالية) #}
+    <img
+      src="{{ asset('images/logo-full-white.svg') }}"
+      alt="{{ store.name }}"
+      class="lay-hero__logo"
+      width="240"
+      height="288"
+    >
+
+    {# الشعار / التاج لاين #}
+    <p class="lay-hero__tagline">
+      {% if store.is_rtl %}
+        {{ theme.settings.hero_tagline_ar | default('أناقة في كل خط') }}
+      {% else %}
+        {{ theme.settings.hero_tagline_en | default('ELEGANCE IN EVERY LINE') }}
+      {% endif %}
+    </p>
+
+    {# زر التسوق #}
+    <a href="#featured-products" class="lay-hero__cta">
+      {{ trans('hero.shop_now') | default('تسوقي الآن') }}
+    </a>
+
+  </div>
+
+  {# سهم التمرير للأسفل #}
+  <a href="#brand-story" class="lay-hero__scroll" aria-label="{{ trans('common.scroll_down') | default('للأسفل') }}">
+    <svg class="lay-hero__scroll-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7m0 0l-7-7"></path>
+    </svg>
+  </a>
+
+</section>

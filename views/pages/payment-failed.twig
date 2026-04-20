@@ -1,0 +1,91 @@
+{#
+  ============================================================================
+  Payment Failed Page — صفحة فشل الدفع
+  ============================================================================
+#}
+{% extends 'layouts/master.twig' %}
+
+{% block page_name %}payment-failed{% endblock %}
+{% block body_class %}lay-page-payment-failed{% endblock %}
+
+{% block title %}{{ trans('order.payment_failed_title') | default('فشل الدفع') }} | {{ store.name }}{% endblock %}
+
+{% block content %}
+<div style="background:var(--lay-ivory);">
+
+  {# ── Steps Progress ────────────────────────────────── #}
+  <div style="padding:var(--lay-space-8) var(--lay-space-6) 0;">
+    <div class="lay-steps">
+      <div class="lay-step is-done">
+        <span class="lay-step__num">&#10003;</span>
+        <span class="lay-step__label">{{ trans('order.step_cart') | default('السلة') }}</span>
+      </div>
+      <span class="lay-step__line is-done"></span>
+      <div class="lay-step" style="color:var(--lay-red);">
+        <span class="lay-step__num" style="border-color:var(--lay-red);background:var(--lay-red);color:#fff;">!</span>
+        <span class="lay-step__label">{{ trans('order.step_payment') | default('الدفع') }}</span>
+      </div>
+      <span class="lay-step__line"></span>
+      <div class="lay-step">
+        <span class="lay-step__num">3</span>
+        <span class="lay-step__label">{{ trans('order.step_confirm') | default('التأكيد') }}</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="lay-section" style="padding-top:var(--lay-space-8);">
+    <div class="lay-order-result">
+
+      {# ── Error Icon ─────────────────────────────────── #}
+      <div class="lay-order-result__icon">
+        <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
+          <circle cx="44" cy="44" r="42" stroke="var(--lay-red)" stroke-width="2.5" fill="rgba(201,68,66,0.08)"/>
+          <path d="M30 30l28 28M58 30L30 58" stroke="var(--lay-red)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h1 class="lay-order-result__title">{{ trans('order.payment_failed_heading') | default('فشلت عملية الدفع') }}</h1>
+      <p class="lay-order-result__text">
+        {{ trans('order.payment_failed_text') | default('لم نتمكن من إتمام عملية الدفع. قد يكون السبب عدم كفاية الرصيد، أو رفض البطاقة من البنك، أو مشكلة تقنية مؤقتة.') }}
+      </p>
+
+      {# ── Error Details Box ─────────────────────────── #}
+      {% if order.payment_error %}
+        <div class="lay-order-result__details" style="background:rgba(201,68,66,0.04);border:1px solid rgba(201,68,66,0.15);">
+          <div class="lay-order-result__detail-row" style="border-bottom:none;">
+            <span class="lay-order-result__detail-label">{{ trans('order.error_reason') | default('سبب الخطأ') }}</span>
+            <span class="lay-order-result__detail-value" style="color:var(--lay-red);">{{ order.payment_error }}</span>
+          </div>
+        </div>
+      {% endif %}
+
+      {# ── Suggestions ───────────────────────────────── #}
+      <div style="text-align:start;margin-bottom:var(--lay-space-8);padding:var(--lay-space-6) var(--lay-space-8);background:var(--lay-white);border:1px solid var(--lay-color-border);">
+        <p style="font-family:var(--lay-font-ar);font-size:var(--lay-fs-sm);font-weight:500;margin-bottom:var(--lay-space-4);">
+          {{ trans('order.suggestions_title') | default('ماذا يمكنك فعله؟') }}
+        </p>
+        <ul style="font-family:var(--lay-font-ar);font-size:var(--lay-fs-sm);color:var(--lay-color-text-muted);line-height:2;list-style:disc;padding-inline-start:var(--lay-space-6);">
+          <li>{{ trans('order.suggestion_1') | default('تأكدي من صحة بيانات البطاقة') }}</li>
+          <li>{{ trans('order.suggestion_2') | default('تحققي من توفر رصيد كافٍ') }}</li>
+          <li>{{ trans('order.suggestion_3') | default('جربي طريقة دفع أخرى (Apple Pay أو الدفع عند الاستلام)') }}</li>
+          <li>{{ trans('order.suggestion_4') | default('تواصلي مع البنك للتأكد من عدم حظر المعاملة') }}</li>
+        </ul>
+      </div>
+
+      {# ── Action Buttons ────────────────────────────── #}
+      <div class="lay-order-result__actions">
+        <a href="{{ url('checkout.index') }}" class="lay-btn lay-btn--primary lay-btn--lg lay-btn--full">
+          {{ trans('order.try_again') | default('حاولي مرة أخرى') }}
+        </a>
+        <a href="{{ url('contact') }}" class="lay-btn lay-btn--outline lay-btn--full">
+          {{ trans('order.contact_support') | default('تواصلي مع الدعم') }}
+        </a>
+        <a href="{{ url('products.index') }}" style="display:block;text-align:center;font-family:var(--lay-font-ar);font-size:var(--lay-fs-sm);color:var(--lay-color-text-muted);text-decoration:underline;text-underline-offset:3px;margin-top:var(--lay-space-2);">
+          {{ trans('order.continue_shopping') | default('متابعة التسوق') }}
+        </a>
+      </div>
+
+    </div>
+  </section>
+</div>
+{% endblock %}

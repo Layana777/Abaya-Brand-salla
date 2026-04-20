@@ -1,0 +1,27 @@
+{#
+  ============================================================================
+  404 Page — الصفحة غير موجودة
+  ============================================================================
+#}
+{% extends 'layouts/master.twig' %}
+
+{% block page_name %}error-404{% endblock %}
+{% block body_class %}lay-page-404{% endblock %}
+
+{% block title %}404 — {{ store.name }}{% endblock %}
+
+{% block content %}
+<section class="lay-error">
+  <h1 class="lay-error__code">404</h1>
+  <h2 class="lay-error__title">{{ trans('error.404_title') | default('الصفحة غير موجودة') }}</h2>
+  <p class="lay-error__text">
+    {{ trans('error.404_text') | default('يبدو أن الصفحة التي تبحثين عنها انتقلت أو لم تعد متاحة. تأكدي من صحة الرابط أو عودي للصفحة الرئيسية لاستعراض مجموعتنا.') }}
+  </p>
+
+  <div class="lay-divider lay-divider--center"></div>
+
+  <a href="{{ url('home') }}" class="lay-btn lay-btn--primary">
+    {{ trans('error.back_home') | default('العودة للرئيسية') }}
+  </a>
+</section>
+{% endblock %}

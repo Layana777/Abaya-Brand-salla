@@ -1,0 +1,84 @@
+{#
+  ============================================================================
+  Footer — التذييل
+  ============================================================================
+  يحتوي على الشعار، روابط التواصل، وروابط الصفحات الإضافية
+  ============================================================================
+#}
+<footer class="lay-footer">
+  <div class="lay-footer__container">
+
+    {# ── Logo & Brand ─────────────────────────────────────── #}
+    <div class="lay-footer__brand">
+      <img
+        src="{{ asset('images/logo-icon-white.svg') }}"
+        alt="{{ store.name }}"
+        class="lay-footer__logo"
+        width="80"
+        height="80"
+      >
+      <p class="lay-footer__brand-name">LAY LINE</p>
+    </div>
+
+    {# ── Social Links ─────────────────────────────────────── #}
+    <nav class="lay-footer__social" aria-label="{{ trans('footer.social') | default('روابط التواصل') }}">
+      <a
+        href="{{ theme.settings.instagram_url | default('https://instagram.com/liya.line') }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="lay-footer__social-link"
+      >
+        {{ trans('footer.instagram') | default('انستقرام') }}
+      </a>
+
+      {% if theme.settings.whatsapp_number %}
+        <a
+          href="https://wa.me/{{ theme.settings.whatsapp_number }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="lay-footer__social-link"
+        >
+          {{ trans('footer.whatsapp') | default('واتساب') }}
+        </a>
+      {% endif %}
+
+      <a
+        href="mailto:{{ store.email | default('hello@layline.com') }}"
+        class="lay-footer__social-link"
+      >
+        {{ trans('footer.email') | default('البريد الإلكتروني') }}
+      </a>
+    </nav>
+
+    <div class="lay-divider lay-divider--center lay-divider--subtle"></div>
+
+    {# ── Additional Navigation ────────────────────────────── #}
+    <nav class="lay-footer__nav" aria-label="{{ trans('footer.pages') | default('صفحات إضافية') }}">
+      <a href="{{ url('page', 'about') | default('#about') }}" class="lay-footer__nav-link">
+        {{ trans('footer.about') | default('عنّا') }}
+      </a>
+      <a href="{{ url('page', 'faq') | default('#faq') }}" class="lay-footer__nav-link">
+        {{ trans('footer.faq') | default('الأسئلة الشائعة') }}
+      </a>
+      <a href="{{ url('page', 'policies') | default('#policies') }}" class="lay-footer__nav-link">
+        {{ trans('footer.policies') | default('السياسات') }}
+      </a>
+      <a href="{{ url('page', 'blog') | default('#blog') }}" class="lay-footer__nav-link">
+        {{ trans('footer.blog') | default('المدونة') }}
+      </a>
+    </nav>
+
+    <div class="lay-divider lay-divider--center lay-divider--subtle"></div>
+
+    {# ── Copyright ────────────────────────────────────────── #}
+    <p class="lay-footer__copy">
+      &copy; {{ "now" | date('Y') }} {{ store.name }}. {{ trans('footer.rights') | default('جميع الحقوق محفوظة.') }}
+    </p>
+
+    <p class="lay-footer__made">
+      {{ trans('footer.made_with_love') | default('صُنع بكل حب') }}
+      <span class="lay-footer__heart" aria-hidden="true">&hearts;</span>
+    </p>
+
+  </div>
+</footer>

@@ -1,0 +1,393 @@
+{#
+  ============================================================================
+  Product Details Page — صفحة المنتج المفرد
+  ============================================================================
+  تعرض: مسار التصفح، معرض صور + صور مصغرة، معلومات المنتج (التصنيف،
+  العنوان، التقييم، السعر، الوصف، الألوان، المقاسات، دليل المقاسات،
+  الكمية، أزرار الشراء/السلة/المفضلة، معلومات الشحن)، تبويبات
+  (الوصف | التقييمات | الشحن)، المنتجات المشابهة
+  ============================================================================
+#}
+{% extends 'layouts/master.twig' %}
+
+{% block page_name %}product{% endblock %}
+{% block body_class %}lay-page-product{% endblock %}
+
+{% block title %}{{ product.name }} — {{ store.name }}{% endblock %}
+{% block description %}{{ product.short_description | striptags | slice(0, 160) }}{% endblock %}
+
+{% block content %}
+
+  {# ── BREADCRUMB ─────────────────────────────────────────── #}
+  <nav class="lay-breadcrumb" aria-label="{{ trans('common.breadcrumb') | default('مسار التصفح') }}">
+    <div class="lay-container">
+      <ol class="lay-breadcrumb__list">
+        <li class="lay-breadcrumb__item">
+          <a href="{{ url('home') }}" class="lay-breadcrumb__link">{{ trans('nav.home') | default('الرئيسية') }}</a>
+        </li>
+        <li class="lay-breadcrumb__item">
+          <a href="{{ url('products.index') }}" class="lay-breadcrumb__link">{{ trans('nav.shop') | default('المتجر') }}</a>
+        </li>
+        {% if product.category %}
+          <li class="lay-breadcrumb__item">
+            <a href="{{ product.category.url }}" class="lay-breadcrumb__link">{{ product.category.name }}</a>
+          </li>
+        {% endif %}
+        <li class="lay-breadcrumb__item lay-breadcrumb__item--active" aria-current="page">{{ product.name }}</li>
+      </ol>
+    </div>
+  </nav>
+
+  {# ── PRODUCT MAIN ──────────────────────────────────────── #}
+  <section class="lay-section">
+    <div class="lay-container">
+      <div class="lay-product__main">
+
+        {# ── Gallery ─────────────────────────────────────── #}
+        <div class="lay-product__gallery">
+          <div class="lay-product__image-wrapper" style="cursor:zoom-in;position:relative;">
+            <img
+              src="{{ product.image.url | default(asset('images/abaya-black.jpg')) }}"
+              alt="{{ product.image.alt | default(product.name) }}"
+              class="lay-product__image"
+              data-product-main-image
+              width="800"
+              height="1067"
+            >
+            <span style="position:absolute;bottom:var(--lay-space-4);left:50%;transform:translateX(-50%);background:rgba(0,0,0,.5);color:#fff;padding:.25rem .75rem;border-radius:var(--lay-radius-sm);font-size:.75rem;font-family:'Noto Kufi Arabic',sans-serif;">
+              {{ trans('product.zoom_hint') | default('اضغطي للتكبير') }}
+            </span>
+          </div>
+
+          {% if product.images and product.images|length > 1 %}
+            <div class="lay-product__thumbnails">
+              {% for img in product.images | slice(0, 4) %}
+                <button
+                  type="button"
+                  class="lay-product__thumb {{ loop.first ? 'is-active' : '' }}"
+                  data-product-thumb
+                  data-src="{{ img.url }}"
+                  aria-label="{{ trans('product.view_image') | default('عرض') }} {{ loop.index }}"
+                >
+                  <img src="{{ img.url }}" alt="{{ trans('product.view_image') | default('عرض') }} {{ loop.index }}" loading="lazy">
+                </button>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+        {# ── Product Info ────────────────────────────────── #}
+        <div class="lay-product__info">
+
+          {# Category #}
+          {% if product.category %}
+            <span class="lay-product__category">{{ product.category.name }}</span>
+          {% endif %}
+
+          {# Title #}
+          <h1 class="lay-product__title">{{ product.name }}</h1>
+
+          {# Rating #}
+          {% if product.rating %}
+            <div class="lay-product__rating">
+              <div class="lay-rating">
+                {% for i in 1..5 %}
+                  {% if i <= product.rating.stars | default(0) %}
+                    <span class="lay-rating__star is-filled">&#9733;</span>
+                  {% elseif i - 0.5 <= product.rating.stars | default(0) %}
+                    <span class="lay-rating__star is-half">&#9733;</span>
+                  {% else %}
+                    <span class="lay-rating__star">&#9733;</span>
+                  {% endif %}
+                {% endfor %}
+              </div>
+              <span class="lay-product__reviews-count">
+                ({{ product.rating.count | default(0) }} {{ trans('product.reviews_label') | default('تقييم') }})
+              </span>
+            </div>
+          {% endif %}
+
+          {# Price #}
+          <div class="lay-product__price-block">
+            {% if product.has_sale_price %}
+              <p class="lay-product__price lay-product__price--sale">{{ product.sale_price }}</p>
+              <p class="lay-product__price lay-product__price--regular">{{ product.regular_price }}</p>
+            {% else %}
+              <p class="lay-product__price">{{ product.price }}</p>
+            {% endif %}
+          </div>
+
+          {# Description #}
+          {% if product.short_description %}
+            <p class="lay-product__description">{{ product.short_description | raw }}</p>
+          {% endif %}
+
+          {# Options (Colors, Sizes, etc.) #}
+          {% if product.options and product.options|length > 0 %}
+            {% for option in product.options %}
+              <div class="lay-product__option-group">
+                <p class="lay-product__option-label">{{ option.name }}:</p>
+
+                {# Color swatches vs regular buttons #}
+                {% if option.type == 'color' or option.name == 'اللون' or option.name == 'Color' %}
+                  <div class="lay-product__color-options">
+                    {% for value in option.values %}
+                      <button
+                        type="button"
+                        class="lay-product__color-btn {{ loop.first ? 'is-active' : '' }}"
+                        style="background-color:{{ value.color | default(value.name) }};"
+                        aria-label="{{ value.name }}"
+                        title="{{ value.name }}"
+                        data-option="{{ option.id }}"
+                        data-value="{{ value.id }}"
+                      ></button>
+                    {% endfor %}
+                  </div>
+                {% else %}
+                  <div class="lay-product__size-options">
+                    {% for value in option.values %}
+                      <button
+                        type="button"
+                        class="lay-product__size-btn {{ loop.first ? 'is-active' : '' }}"
+                        data-option="{{ option.id }}"
+                        data-value="{{ value.id }}"
+                      >
+                        {{ value.name }}
+                      </button>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          {# Size Guide #}
+          <div class="lay-size-guide">
+            <button type="button" class="lay-size-guide__toggle lay-btn lay-btn--text">
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" style="vertical-align:middle;margin-inline-end:.25rem;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5"/>
+              </svg>
+              {{ trans('product.size_guide') | default('دليل المقاسات') }}
+            </button>
+            <table class="lay-size-guide__table">
+              <thead>
+                <tr>
+                  <th>{{ trans('product.size') | default('المقاس') }}</th>
+                  <th>{{ trans('product.bust') | default('الصدر (سم)') }}</th>
+                  <th>{{ trans('product.waist') | default('الخصر (سم)') }}</th>
+                  <th>{{ trans('product.length') | default('الطول (سم)') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>XS</td><td>84</td><td>64</td><td>135</td></tr>
+                <tr><td>S</td><td>88</td><td>68</td><td>138</td></tr>
+                <tr><td>M</td><td>92</td><td>72</td><td>140</td></tr>
+                <tr><td>L</td><td>96</td><td>76</td><td>142</td></tr>
+                <tr><td>XL</td><td>100</td><td>80</td><td>145</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          {# Quantity #}
+          <div class="lay-product__quantity">
+            <p class="lay-product__option-label">{{ trans('product.quantity') | default('الكمية') }}:</p>
+            <div class="lay-quantity" data-qty>
+              <button type="button" class="lay-quantity__btn" data-qty-dec aria-label="{{ trans('common.decrease') | default('إنقاص') }}">-</button>
+              <input type="number" id="qty" class="lay-quantity__input" value="1" min="1" max="{{ product.quantity | default(10) }}" readonly aria-label="{{ trans('product.quantity') | default('الكمية') }}">
+              <button type="button" class="lay-quantity__btn" data-qty-inc aria-label="{{ trans('common.increase') | default('زيادة') }}">+</button>
+            </div>
+          </div>
+
+          {# Actions #}
+          <div class="lay-product__actions">
+            {% if product.status == 'out' %}
+              <button type="button" class="lay-btn lay-btn--primary lay-btn--lg lay-product__add-cart" disabled>
+                {{ trans('product.sold_out') | default('نفدت الكمية') }}
+              </button>
+            {% else %}
+              <button
+                type="button"
+                class="lay-btn lay-btn--primary lay-btn--lg lay-product__add-cart"
+                onclick="salla.cart.addItem({ id: {{ product.id }}, quantity: parseInt(document.querySelector('#qty').value) || 1 })"
+              >
+                {{ trans('product.add_to_cart') | default('أضيفي للسلة') }}
+              </button>
+              <a href="{{ url('cart') }}" class="lay-btn lay-btn--buy-now lay-btn--lg"
+                 onclick="event.preventDefault(); salla.cart.addItem({ id: {{ product.id }}, quantity: parseInt(document.querySelector('#qty').value) || 1 }).then(() => window.location='{{ url('cart') }}')">
+                {{ trans('product.buy_now') | default('شراء الآن') }}
+              </a>
+            {% endif %}
+          </div>
+
+          {# Wishlist #}
+          <button
+            type="button"
+            class="lay-btn lay-btn--outline lay-product__wishlist"
+            onclick="salla.wishlist.toggle({ id: {{ product.id }} })"
+          >
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" style="vertical-align:middle;margin-inline-end:.25rem;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/>
+            </svg>
+            {{ trans('product.wishlist') | default('أضيفي للمفضلة') }}
+          </button>
+
+          {# Shipping Info #}
+          <div class="lay-product__shipping-info">
+            <div class="lay-product__shipping-item">
+              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
+              </svg>
+              <span>{{ trans('shipping.free_above') | default('شحن مجاني فوق ٣٠٠ ر.س') }}</span>
+            </div>
+            <div class="lay-product__shipping-item">
+              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+              </svg>
+              <span>{{ trans('shipping.delivery_time') | default('التوصيل خلال ٣-٥ أيام') }}</span>
+            </div>
+            <div class="lay-product__shipping-item">
+              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182"/>
+              </svg>
+              <span>{{ trans('shipping.exchange_policy') | default('إمكانية الاستبدال خلال ١٤ يوم') }}</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# ── TABS ──────────────────────────────────────────────── #}
+  <section class="lay-section lay-section--ivory">
+    <div class="lay-container">
+      <div class="lay-tabs">
+        <div class="lay-tabs__header">
+          <button type="button" class="lay-tabs__btn is-active" data-tab="tab-description">
+            {{ trans('product.tab_description') | default('وصف المنتج') }}
+          </button>
+          <button type="button" class="lay-tabs__btn" data-tab="tab-reviews">
+            {{ trans('product.tab_reviews') | default('التقييمات') }}
+          </button>
+          <button type="button" class="lay-tabs__btn" data-tab="tab-shipping">
+            {{ trans('product.tab_shipping') | default('معلومات الشحن') }}
+          </button>
+        </div>
+        <div class="lay-tabs__content">
+
+          {# Description Tab #}
+          <div class="lay-tabs__panel is-active" id="tab-description">
+            <h3>{{ trans('product.details_heading') | default('تفاصيل المنتج') }}</h3>
+            {% if product.description %}
+              {{ product.description | raw }}
+            {% else %}
+              <p>{{ trans('product.no_description') | default('لا يوجد وصف تفصيلي لهذا المنتج حالياً.') }}</p>
+            {% endif %}
+          </div>
+
+          {# Reviews Tab #}
+          <div class="lay-tabs__panel" id="tab-reviews">
+            <div class="lay-reviews">
+              {% if product.reviews is defined and product.reviews|length > 0 %}
+                {% for review in product.reviews %}
+                  <div class="lay-review">
+                    <div class="lay-review__header">
+                      <div class="lay-rating">
+                        {% for i in 1..5 %}
+                          <span class="lay-rating__star {{ i <= review.rating ? 'is-filled' : '' }}">&#9733;</span>
+                        {% endfor %}
+                      </div>
+                      <span class="lay-review__author">{{ review.author }}</span>
+                      <span class="lay-review__date">{{ review.date }}</span>
+                    </div>
+                    <p class="lay-review__text">{{ review.text }}</p>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <p>{{ trans('product.no_reviews') | default('لا توجد تقييمات بعد. كوني أول من يقيّم هذا المنتج.') }}</p>
+              {% endif %}
+            </div>
+          </div>
+
+          {# Shipping Tab #}
+          <div class="lay-tabs__panel" id="tab-shipping">
+            <h3>{{ trans('shipping.tab_heading') | default('سياسة الشحن والتوصيل') }}</h3>
+            <p>{{ trans('shipping.tab_intro') | default('نحرص في LAY LINE على توصيل طلباتكِ بأسرع وقت وبأعلى جودة تغليف.') }}</p>
+            <ul style="margin:var(--lay-space-4) 0;padding-right:var(--lay-space-6);">
+              <li><strong>{{ trans('shipping.free_label') | default('الشحن المجاني:') }}</strong> {{ trans('shipping.free_desc') | default('على جميع الطلبات فوق ٣٠٠ ر.س داخل المملكة العربية السعودية.') }}</li>
+              <li><strong>{{ trans('shipping.time_label') | default('مدة التوصيل:') }}</strong> {{ trans('shipping.time_desc') | default('من ٣ إلى ٥ أيام عمل للمدن الرئيسية.') }}</li>
+              <li><strong>{{ trans('shipping.packaging_label') | default('التغليف:') }}</strong> {{ trans('shipping.packaging_desc') | default('جميع المنتجات تُغلف بعناية فائقة في صندوق هدايا أنيق.') }}</li>
+              <li><strong>{{ trans('shipping.tracking_label') | default('التتبع:') }}</strong> {{ trans('shipping.tracking_desc') | default('ستصلكِ رسالة نصية برقم التتبع فور شحن الطلب.') }}</li>
+            </ul>
+            <p><strong>{{ trans('shipping.exchange_label') | default('سياسة الاستبدال:') }}</strong> {{ trans('shipping.exchange_desc') | default('يمكنكِ استبدال المنتج خلال ١٤ يوماً من تاريخ الاستلام بشرط أن يكون بحالته الأصلية مع جميع البطاقات.') }}</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# ── RELATED PRODUCTS ──────────────────────────────────── #}
+  {% if product.related and product.related|length > 0 %}
+    <section class="lay-section">
+      <div class="lay-container">
+        <h2 class="lay-section__title">{{ trans('product.related_heading') | default('منتجات قد تعجبكِ') }}</h2>
+        <div class="lay-grid lay-grid--3">
+          {% for related in product.related | slice(0, 3) %}
+            {% include 'components/product-card.twig' with { product: related } %}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  {# Tabs #}
+  document.querySelectorAll('.lay-tabs__btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.lay-tabs__btn').forEach(function(b) { b.classList.remove('is-active'); });
+      document.querySelectorAll('.lay-tabs__panel').forEach(function(p) { p.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      document.getElementById(btn.dataset.tab).classList.add('is-active');
+    });
+  });
+
+  {# Size guide toggle #}
+  (function() {
+    var sgToggle = document.querySelector('.lay-size-guide__toggle');
+    var sgTable = document.querySelector('.lay-size-guide__table');
+    if (sgToggle && sgTable) {
+      sgTable.style.display = 'none';
+      sgToggle.addEventListener('click', function() {
+        sgTable.style.display = sgTable.style.display === 'none' ? 'table' : 'none';
+      });
+    }
+  })();
+
+  {# Thumbnail switching #}
+  document.querySelectorAll('[data-product-thumb]').forEach(function(thumb) {
+    thumb.addEventListener('click', function() {
+      document.querySelectorAll('[data-product-thumb]').forEach(function(t) { t.classList.remove('is-active'); });
+      thumb.classList.add('is-active');
+      var mainImg = document.querySelector('[data-product-main-image]');
+      if (mainImg && thumb.dataset.src) {
+        mainImg.src = thumb.dataset.src;
+      }
+    });
+  });
+
+  {# Quantity +/- #}
+  (function() {
+    var qtyWrap = document.querySelector('[data-qty]');
+    if (!qtyWrap) return;
+    var input = qtyWrap.querySelector('input');
+    var dec = qtyWrap.querySelector('[data-qty-dec]');
+    var inc = qtyWrap.querySelector('[data-qty-inc]');
+    if (dec) dec.addEventListener('click', function() { if (+input.value > +input.min) input.value = +input.value - 1; });
+    if (inc) inc.addEventListener('click', function() { if (+input.value < +input.max) input.value = +input.value + 1; });
+  })();
+</script>
+{% endblock %}

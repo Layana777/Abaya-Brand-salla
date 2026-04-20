@@ -1,0 +1,94 @@
+{#
+  ============================================================================
+  Addresses Page — صفحة العناوين
+  ============================================================================
+#}
+{% extends 'layouts/master.twig' %}
+
+{% block page_name %}addresses{% endblock %}
+{% block body_class %}lay-page-addresses{% endblock %}
+
+{% block title %}{{ trans('account.addresses') | default('العناوين') }} — {{ store.name }}{% endblock %}
+
+{% block content %}
+<section class="lay-account">
+  <div class="lay-account__container">
+    <div class="lay-account__layout">
+
+      {# ── Sidebar ─────────────────────────────────────── #}
+      <aside class="lay-account__sidebar">
+        <div class="lay-account__user">
+          <div class="lay-account__avatar">{{ customer.name|first }}</div>
+          <div>
+            <p class="lay-account__name">{{ customer.name }}</p>
+            <p class="lay-account__email">{{ customer.email }}</p>
+          </div>
+        </div>
+        <nav class="lay-account__nav">
+          <a href="{{ url('customer.profile') }}" class="lay-account__nav-link">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25a2.25 2.25 0 0 1-2.25-2.25v-2.25Z"/></svg>
+            {{ trans('account.dashboard') | default('لوحة التحكم') }}
+          </a>
+          <a href="{{ url('customer.orders') }}" class="lay-account__nav-link">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/></svg>
+            {{ trans('account.orders') | default('طلباتي') }}
+          </a>
+          <a href="{{ url('customer.wishlist') }}" class="lay-account__nav-link">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+            {{ trans('account.wishlist') | default('المفضلة') }}
+          </a>
+          <a href="{{ url('customer.addresses') }}" class="lay-account__nav-link is-active">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+            {{ trans('account.addresses') | default('العناوين') }}
+          </a>
+          <a href="{{ url('customer.logout') }}" class="lay-account__nav-link">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/></svg>
+            {{ trans('account.logout') | default('تسجيل الخروج') }}
+          </a>
+        </nav>
+      </aside>
+
+      {# ── Main Content ────────────────────────────────── #}
+      <div class="lay-account__main">
+        <h1 class="lay-account__title">{{ trans('account.addresses') | default('العناوين') }}</h1>
+
+        <div class="lay-addresses-grid">
+
+          {% for address in customer.addresses %}
+            <div class="lay-address-card {{ address.is_default ? 'is-default' : '' }}">
+              {% if address.is_default %}
+                <span class="lay-address-card__default-badge">{{ trans('account.default_address') | default('الافتراضي') }}</span>
+              {% endif %}
+              <p class="lay-address-card__name">{{ address.name }}</p>
+              <div class="lay-address-card__details">
+                {{ address.street }}<br>
+                {{ address.city }} {{ address.zipcode }}<br>
+                {% if address.phone %}{{ address.phone }}{% endif %}
+              </div>
+              <div class="lay-address-card__actions">
+                <button onclick="salla.address.update({{ address.id }})">{{ trans('account.edit') | default('تعديل') }}</button>
+                <button onclick="salla.address.delete({{ address.id }})">{{ trans('account.delete') | default('حذف') }}</button>
+                {% if not address.is_default %}
+                  <button onclick="salla.address.setDefault({{ address.id }})">{{ trans('account.set_default') | default('تعيين كافتراضي') }}</button>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+
+          {# ── Add New Address Card ─────────────────────── #}
+          <div class="lay-address-card" style="border-style:dashed;display:flex;align-items:center;justify-content:center;min-height:200px;cursor:pointer;" onclick="salla.address.create()">
+            <div style="text-align:center;">
+              <svg style="width:40px;height:40px;color:var(--lay-gray-400);margin-bottom:0.75rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+              <p style="font-family:'Noto Kufi Arabic',sans-serif;font-size:0.875rem;color:var(--lay-color-text-muted);">
+                {{ trans('account.add_address') | default('إضافة عنوان جديد') }}
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

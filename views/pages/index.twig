@@ -1,0 +1,38 @@
+{#
+  ============================================================================
+  LAY LINE — الصفحة الرئيسية
+  ============================================================================
+  تجمع كل أقسام الـ Landing Page بالترتيب المطلوب
+  ============================================================================
+#}
+{% extends 'layouts/master.twig' %}
+
+{% block page_name %}home{% endblock %}
+{% block body_class %}lay-page-home{% endblock %}
+
+{% block title %}{{ store.name }} — {{ trans('home.title') | default('LAY LINE — أناقة في كل خط') }}{% endblock %}
+
+{% block content %}
+
+  {# ── 1. Hero Section ─────────────────────────────────────── #}
+  {% include 'partials/hero.twig' %}
+
+  {# ── 2. Offers ──────────────────────────────────────────── #}
+  {% include 'partials/offers.twig' %}
+
+  {# ── 3. Categories ──────────────────────────────────────── #}
+  {% include 'partials/categories.twig' %}
+
+  {# ── 4. Brand Story ─────────────────────────────────────── #}
+  {% include 'partials/brand-story.twig' %}
+
+  {# ── 5. Featured Products (من Salla API) ────────────────── #}
+  {% include 'partials/featured-products.twig' %}
+
+  {# ── 6. Why Choose Us ───────────────────────────────────── #}
+  {% include 'partials/why-choose-us.twig' %}
+
+  {# ── 7. Social / Instagram ──────────────────────────────── #}
+  {% include 'partials/social.twig' %}
+
+{% endblock %}

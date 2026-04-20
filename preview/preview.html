@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAY LINE — الرئيسية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Kufi+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles/app.css">
+  <link rel="stylesheet" href="preview-styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-icon.svg">
+  <style>
+    .preview-placeholder {
+      background: linear-gradient(135deg, #EDE8DF 0%, #d9d4cb 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8a8680;
+      font-family: 'Noto Kufi Arabic', sans-serif;
+      font-size: 0.875rem;
+    }
+    /* White header items on hero */
+    .lay-header[data-scroll="top"] .lay-header__link,
+    .lay-header[data-scroll="top"] .lay-header__icon-btn,
+    .lay-header[data-scroll="top"] .lay-lang { color: #fff; }
+    .lay-header[data-scroll="top"] .lay-header__burger span { background: #fff; }
+    .lay-header[data-scroll="top"] .lay-header__icon-btn:hover { background: rgba(255,255,255,0.15); }
+    .lay-header[data-scroll="top"] .lay-header__cart-count { background: var(--lay-ivory); color: var(--lay-burgundy); }
+    /* Scrolled state */
+    .lay-header[data-scroll="scrolled"] .lay-header__link,
+    .lay-header[data-scroll="scrolled"] .lay-header__icon-btn,
+    .lay-header[data-scroll="scrolled"] .lay-lang { color: var(--lay-color-text); }
+    .lay-header[data-scroll="scrolled"] .lay-header__burger span { background: var(--lay-color-text); }
+    /* Logo swap */
+    .lay-header[data-scroll="top"] .lay-header__logo-dark { display: none; }
+    .lay-header[data-scroll="top"] .lay-header__logo-white { display: block; }
+    .lay-header[data-scroll="scrolled"] .lay-header__logo-dark { display: block; }
+    .lay-header[data-scroll="scrolled"] .lay-header__logo-white { display: none; }
+    .lay-header__logo img { height: 44px; width: auto; }
+  </style>
+</head>
+<body class="lay-body lay-page-home" data-page="home"><!-- HEADER --><header class="lay-header" data-scroll="top">
+    <div class="lay-header__container">
+      <a href="preview.html" class="lay-header__logo" aria-label="LAY LINE">
+        <img src="assets/images/logo-icon-white.svg" alt="LAY LINE" width="44" height="44" class="lay-header__logo-white">
+        <img src="assets/images/logo-icon.svg" alt="LAY LINE" width="44" height="44" class="lay-header__logo-dark">
+      </a>
+      <nav class="lay-header__nav">
+        <ul class="lay-header__menu">
+          <li><a href="preview.html" class="lay-header__link">الرئيسية</a></li>
+          <li><a href="preview-products.html" class="lay-header__link">المتجر</a></li>
+          <li><a href="preview-about.html" class="lay-header__link">عنّا</a></li>
+          <li><a href="preview-contact.html" class="lay-header__link">تواصلي</a></li>
+        </ul>
+      </nav>
+      <div class="lay-header__actions">
+        <a href="#" class="lay-lang">EN</a>
+        <button type="button" class="lay-header__icon-btn" onclick="window.location='preview-search.html'" aria-label="بحث">
+          <svg class="lay-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>
+        </button>
+        <a href="preview-account.html" class="lay-header__icon-btn" aria-label="حسابي">
+          <svg class="lay-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+        </a>
+        <a href="preview-cart.html" class="lay-header__icon-btn lay-header__cart" aria-label="السلة">
+          <svg class="lay-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+          <span class="lay-header__cart-count">2</span>
+        </a>
+        <button type="button" class="lay-header__burger" aria-label="القائمة" data-menu-toggle>
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="lay-mobile-menu" data-mobile-menu>
+      <nav><ul class="lay-mobile-menu__list">
+        <li><a href="preview.html">الرئيسية</a></li>
+        <li><a href="preview-products.html">المتجر</a></li>
+        <li><a href="preview-about.html">عنّا</a></li>
+        <li><a href="preview-contact.html">تواصلي</a></li>
+        <li><a href="preview-account.html">حسابي</a></li>
+      </ul></nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="lay-main">
+
+    <!-- 1. HERO SECTION -->
+    <section class="lay-hero" style="min-height:100vh;">
+      <div class="lay-hero__content">
+        <img src="assets/images/logo-full-white.svg" alt="LAY LINE" class="lay-hero__logo" width="240" height="288"
+             onerror="this.outerHTML='<h1 style=&quot;font-family:Playfair Display,serif;font-size:4rem;color:#fff;letter-spacing:0.3em&quot;>LAY LINE</h1>';">
+        <p class="lay-hero__tagline">أناقة في كل خط</p>
+        <a href="preview-products.html" class="lay-hero__cta">تسوقي الآن</a>
+      </div>
+      <a href="#offers" class="lay-hero__scroll" aria-label="للأسفل">
+        <svg class="lay-hero__scroll-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7m0 0l-7-7"></path></svg>
+      </a>
+    </section>
+
+    <!-- 2. OFFERS SLIDER -->
+    <section id="offers" class="lay-offers">
+      <div class="lay-offers__container">
+        <div class="lay-offers__slider">
+          <div class="lay-offer-card lay-offer-card--burgundy">
+            <div class="lay-offer-card__content">
+              <span class="lay-offer-card__badge">عرض خاص</span>
+              <h3 class="lay-offer-card__title">خصم ٢٠٪ على المجموعة الجديدة</h3>
+              <span class="lay-offer-card__code">LAYLINE20</span>
+            </div>
+          </div>
+          <div class="lay-offer-card lay-offer-card--ivory">
+            <div class="lay-offer-card__content">
+              <span class="lay-offer-card__badge">توصيل</span>
+              <h3 class="lay-offer-card__title">شحن مجاني للطلبات فوق ٣٠٠ ر.س</h3>
+            </div>
+          </div>
+        </div>
+        <div class="lay-offers__dots">
+          <button class="lay-offers__dot is-active" aria-label="العرض 1"></button>
+          <button class="lay-offers__dot" aria-label="العرض 2"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CATEGORIES SECTION -->
+    <section class="lay-categories">
+      <div class="lay-categories__container">
+        <header class="lay-categories__header">
+          <p class="lay-section-label">تصفحي</p>
+          <h2 class="lay-products__heading">التصنيفات</h2>
+          <div class="lay-divider lay-divider--center"></div>
+        </header>
+        <div class="lay-categories__grid">
+          <a href="preview-products.html" class="lay-category-card">
+            <img src="assets/images/abaya-black.jpg" alt="عبايات يومية" class="lay-category-card__image"
+                 onerror="this.style.display='none'; this.parentElement.classList.add('preview-placeholder'); this.parentElement.innerHTML='<span class=&quot;lay-category-card__overlay&quot;><span class=&quot;lay-category-card__title&quot;>عبايات يومية</span></span>';">
+            <div class="lay-category-card__overlay">
+              <span class="lay-category-card__title">عبايات يومية</span>
+              <span class="lay-category-card__count">١٢ قطعة</span>
+            </div>
+          </a>
+          <a href="preview-products.html" class="lay-category-card">
+            <img src="assets/images/abaya-burgundy.jpg" alt="عبايات مناسبات" class="lay-category-card__image"
+                 onerror="this.style.display='none'; this.parentElement.classList.add('preview-placeholder'); this.parentElement.innerHTML='<span class=&quot;lay-category-card__overlay&quot;><span class=&quot;lay-category-card__title&quot;>عبايات مناسبات</span></span>';">
+            <div class="lay-category-card__overlay">
+              <span class="lay-category-card__title">عبايات مناسبات</span>
+              <span class="lay-category-card__count">٨ قطع</span>
+            </div>
+          </a>
+          <a href="preview-products.html" class="lay-category-card">
+            <img src="assets/images/abaya-black.jpg" alt="الوصول الجديد" class="lay-category-card__image"
+                 onerror="this.style.display='none'; this.parentElement.classList.add('preview-placeholder'); this.parentElement.innerHTML='<span class=&quot;lay-category-card__overlay&quot;><span class=&quot;lay-category-card__title&quot;>الوصول الجديد</span></span>';">
+            <div class="lay-category-card__overlay">
+              <span class="lay-category-card__title">الوصول الجديد</span>
+              <span class="lay-category-card__count">٥ قطع</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BRAND STORY -->
+    <section id="brand-story" class="lay-brand-story">
+      <div class="lay-brand-story__container">
+        <div class="lay-brand-story__media">
+          <div class="preview-placeholder" style="height:500px;overflow:hidden;">
+            <img src="assets/images/about-image.jpg" alt="أزياء عبايات أنيقة" style="width:100%;height:100%;object-fit:cover;"
+                 onerror="this.style.display='none'; this.parentElement.textContent='صورة قصة البراند';">
+          </div>
+        </div>
+        <div class="lay-brand-story__text">
+          <p class="lay-section-label">قصتنا</p>
+          <h2 class="lay-brand-story__heading">حيث تلتقي البساطة بالأناقة</h2>
+          <div class="lay-divider"></div>
+          <p class="lay-brand-story__paragraph">وُلدت لاي لاين من رؤية لإعادة تعريف الأناقة العصرية. كل عباءة في مجموعتنا مصممة بعناية للاحتفاء بجمال البساطة — خطوط نظيفة، أقمشة فاخرة، وقصّات كلاسيكية ترافقك في كل لحظة من يومك.</p>
+          <p class="lay-brand-story__paragraph">نؤمن بأن الفخامة الحقيقية تكمن في التفاصيل: ثقل القماش، دقة كل غرزة، والثقة الهادئة التي تمنحها قطعنا.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED PRODUCTS -->
+    <section id="featured-products" class="lay-products">
+      <div class="lay-products__container">
+        <header class="lay-products__header">
+          <p class="lay-section-label">المجموعة</p>
+          <h2 class="lay-products__heading">قطع مميزة</h2>
+          <div class="lay-divider lay-divider--center"></div>
+        </header>
+        <div class="lay-products__grid">
+
+          <!-- Product 1 -->
+          <article class="lay-product-card">
+            <a href="preview-product.html?id=1" class="lay-product-card__link" aria-label="عباءة الليل الهادئ">
+              <div class="lay-product-card__media">
+                <img src="assets/images/abaya-black.jpg" alt="عباءة الليل الهادئ" class="lay-product-card__image"
+                     onerror="this.style.display='none'; this.parentElement.classList.add('preview-placeholder'); this.parentElement.textContent='صورة المنتج';">
+              </div>
+              <div class="lay-product-card__info">
+                <h3 class="lay-product-card__name">عباءة الليل الهادئ</h3>
+                <div class="lay-product-card__price"><span>٤٥٠ ر.س</span></div>
+              </div>
+            </a>
+            <button class="lay-product-card__cta" onclick="alert('تمت الإضافة للسلة!')">أضيفي للسلة</button>
+          </article>
+
+          <!-- Product 2 (Sale) -->
+          <article class="lay-product-card">
+            <a href="preview-product.html?id=2" class="lay-product-card__link" aria-label="عباءة الخط العنابي">
+              <div class="lay-product-card__media">
+                <img src="assets/images/abaya-burgundy.jpg" alt="عباءة الخط العنابي" class="lay-product-card__image"
+                     onerror="this.style.display='none'; this.parentElement.classList.add('preview-placeholder'); this.parentElement.textContent='صورة المنتج';">
+                <span class="lay-product-card__badge">تخفيض</span>
+              </div>
+              <div class="lay-product-card__info">
+                <h3 class="lay-product-card__name">عباءة الخط العنابي</h3>
+                <div class="lay-product-card__price">
+                  <span class="lay-product-card__price--regular">٥٥٠ ر.س</span>
+                  <span class="lay-product-card__price--sale">٤٨٠ ر.س</span>
+                </div>
+              </div>
+            </a>
+            <button class="lay-product-card__cta" onclick="alert('تمت الإضافة للسلة!')">أضيفي للسلة</button>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="lay-product-card">
+            <a href="preview-product.html?id=3" class="lay-product-card__link" aria-label="عباءة الفجر">
+              <div class="lay-product-card__media preview-placeholder" style="aspect-ratio:3/4;">صورة المنتج</div>
+              <div class="lay-product-card__info">
+                <h3 class="lay-product-card__name">عباءة الفجر</h3>
+                <div class="lay-product-card__price"><span>٣٩٠ ر.س</span></div>
+              </div>
+            </a>
+            <button class="lay-product-card__cta" onclick="alert('تمت الإضافة للسلة!')">أضيفي للسلة</button>
+          </article>
+
+          <!-- Product 4 -->
+          <article class="lay-product-card">
+            <a href="preview-product.html?id=4" class="lay-product-card__link" aria-label="عباءة السكون">
+              <div class="lay-product-card__media preview-placeholder" style="aspect-ratio:3/4;">صورة المنتج</div>
+              <div class="lay-product-card__info">
+                <h3 class="lay-product-card__name">عباءة السكون</h3>
+                <div class="lay-product-card__price"><span>٥٢٠ ر.س</span></div>
+              </div>
+            </a>
+            <button class="lay-product-card__cta" onclick="alert('تمت الإضافة للسلة!')">أضيفي للسلة</button>
+          </article>
+
+        </div>
+        <div class="lay-products__footer">
+          <a href="preview-products.html" class="lay-btn lay-btn--outline">عرض المجموعة كاملة</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WHY CHOOSE US -->
+    <section class="lay-why">
+      <div class="lay-why__container">
+        <header class="lay-why__header">
+          <p class="lay-section-label lay-section-label--light">ما يميزنا</p>
+          <h2 class="lay-why__heading">لماذا تختارين لاي لاين</h2>
+          <div class="lay-divider lay-divider--center lay-divider--light"></div>
+        </header>
+        <div class="lay-why__grid">
+          <div class="lay-why__feature">
+            <div class="lay-why__icon" aria-hidden="true"><svg class="lay-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg></div>
+            <h3 class="lay-why__title">أقمشة فاخرة</h3>
+            <p class="lay-why__desc">أقمشة مختارة من أرقى المصانع، تنسدل بأناقة وتمنحك إحساساً بالفخامة.</p>
+          </div>
+          <div class="lay-why__feature">
+            <div class="lay-why__icon" aria-hidden="true"><svg class="lay-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg></div>
+            <h3 class="lay-why__title">تصميم أنيق</h3>
+            <p class="lay-why__desc">كل قطعة مصنوعة باهتمام دقيق بالتناسب والخطوط والحركة.</p>
+          </div>
+          <div class="lay-why__feature">
+            <div class="lay-why__icon" aria-hidden="true"><svg class="lay-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg></div>
+            <h3 class="lay-why__title">راحة يومية</h3>
+            <p class="lay-why__desc">مصممة للمرأة العصرية — تحركي بحرية، اشعري بالثقة، وابدي بأناقة طبيعية.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SOCIAL / INSTAGRAM -->
+    <section class="lay-social">
+      <div class="lay-social__container">
+        <p class="lay-social__handle">@liya.line</p>
+        <h2 class="lay-social__heading">انضمي لمجتمعنا</h2>
+        <div class="lay-divider lay-divider--center"></div>
+        <div class="lay-social__media">
+          <div class="preview-placeholder" style="width:100%;height:400px;overflow:hidden;">
+            <img src="assets/images/instagram-grid.jpg" alt="مجتمع لاي لاين" class="lay-social__image" style="width:100%;height:100%;object-fit:cover;"
+                 onerror="this.style.display='none'; this.parentElement.textContent='صور انستقرام';">
+          </div>
+        </div>
+        <a href="https://instagram.com/liya.line" target="_blank" rel="noopener noreferrer" class="lay-btn lay-btn--dark">تابعينا</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="lay-footer">
+    <div class="lay-footer__container">
+      <img src="assets/images/logo-icon-white.svg" alt="LAY LINE" class="lay-footer__logo" width="80" height="80" onerror="this.outerHTML='<span style=&quot;font-family:Playfair Display;font-size:2rem;color:#fff&quot;>L</span>';">
+      <p class="lay-footer__brand-name">LAY LINE</p>
+      <nav class="lay-footer__social" aria-label="روابط التواصل">
+        <a href="https://instagram.com/liya.line" target="_blank" rel="noopener noreferrer" class="lay-footer__link">انستقرام</a>
+        <a href="#" class="lay-footer__link">واتساب</a>
+        <a href="mailto:hello@layline.com" class="lay-footer__link">البريد الإلكتروني</a>
+      </nav>
+      <nav style="display:flex;flex-wrap:wrap;justify-content:center;gap:var(--lay-space-6);margin-top:var(--lay-space-4);">
+        <a href="preview-about.html" class="lay-footer__link">عنّا</a>
+        <a href="preview-faq.html" class="lay-footer__link">الأسئلة الشائعة</a>
+        <a href="preview-policies.html" class="lay-footer__link">سياسة الاستبدال</a>
+        <a href="preview-policies.html?tab=privacy" class="lay-footer__link">الخصوصية</a>
+        <a href="preview-blog.html" class="lay-footer__link">المدونة</a>
+      </nav>
+      <div class="lay-divider lay-divider--center lay-divider--subtle"></div>
+      <p class="lay-footer__copy">&copy; 2026 LAY LINE. جميع الحقوق محفوظة.</p>
+      <p class="lay-footer__made">صُنع بكل حب <span class="lay-footer__heart">&#9829;</span></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

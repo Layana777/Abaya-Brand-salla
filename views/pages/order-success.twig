@@ -1,0 +1,207 @@
+{#
+  ============================================================================
+  Order Success Page — صفحة تأكيد الطلب
+  ============================================================================
+#}
+{% extends 'layouts/master.twig' %}
+
+{% block page_name %}order-success{% endblock %}
+{% block body_class %}lay-page-order-success{% endblock %}
+
+{% block title %}{{ trans('order.success_title') | default('تم تأكيد الطلب') }} | {{ store.name }}{% endblock %}
+
+{% block content %}
+<div style="background:var(--lay-ivory);">
+
+  {# ── Steps Progress ────────────────────────────────── #}
+  <div style="padding:var(--lay-space-8) var(--lay-space-6) 0;">
+    <div class="lay-steps">
+      <div class="lay-step is-done">
+        <span class="lay-step__num">&#10003;</span>
+        <span class="lay-step__label">{{ trans('order.step_cart') | default('السلة') }}</span>
+      </div>
+      <span class="lay-step__line is-done"></span>
+      <div class="lay-step is-done">
+        <span class="lay-step__num">&#10003;</span>
+        <span class="lay-step__label">{{ trans('order.step_payment') | default('الدفع') }}</span>
+      </div>
+      <span class="lay-step__line is-done"></span>
+      <div class="lay-step is-active">
+        <span class="lay-step__num">3</span>
+        <span class="lay-step__label">{{ trans('order.step_confirm') | default('التأكيد') }}</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="lay-section" style="padding-top:var(--lay-space-6);">
+    <div style="max-width:680px;margin-inline:auto;">
+
+      {# ── Success Icon + Message ───────────────────── #}
+      <div style="text-align:center;margin-bottom:var(--lay-space-10,2.5rem);">
+        <div style="display:flex;justify-content:center;align-items:center;margin-bottom:var(--lay-space-6);">
+          <svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="48" cy="48" r="46" stroke="#2d6a4f" stroke-width="2.5" fill="rgba(45,106,79,0.1)"/>
+            <path d="M30 48l13 13 23-23" stroke="#2d6a4f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <h1 style="font-family:var(--lay-font-ar);font-size:var(--lay-fs-2xl);font-weight:600;color:var(--lay-color-text);margin-bottom:var(--lay-space-3);">
+          {{ trans('order.success_heading') | default('تم تأكيد طلبك بنجاح!') }}
+        </h1>
+        <p style="font-family:var(--lay-font-ar);font-size:var(--lay-fs-sm);color:var(--lay-color-text-muted);line-height:1.8;max-width:420px;margin-inline:auto;">
+          {{ trans('order.success_text') | default('شكراً لك على ثقتك بلاي لاين. سيتم إرسال تفاصيل الطلب والفاتورة إلى بريدك الإلكتروني.') }}
+        </p>
+      </div>
+
+      {# ── Order Details Card ────────────────────────── #}
+      <div style="background:var(--lay-white);border:1px solid var(--lay-color-border);margin-bottom:var(--lay-space-6);">
+
+        {# Order header #}
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--lay-space-3);padding:var(--lay-space-5,1.25rem) var(--lay-space-6);background:var(--lay-burgundy);color:var(--lay-ivory);">
+          <div>
+            <p style="font-family:var(--lay-font-ar);font-size:var(--lay-fs-xs);opacity:0.7;">{{ trans('order.order_number') | default('رقم الطلب') }}</p>
+            <p style="font-family:var(--lay-font-body);font-size:var(--lay-fs-lg);font-weight:500;letter-spacing:var(--lay-tracking-wide);">#{{ order.reference_id }}</p>
+          </div>
+          <span class="lay-badge lay-badge--pending" style="background:rgba(255,255,255,0.15);color:var(--lay-ivory);">{{ order.status.name }}</span>
+        </div>
+
+        {# Items #}
+        <div style="padding:var(--lay-space-6);">
+          <p style="font-family:var(--lay-font-ar);font-size:var(--lay-fs-xs);color:var(--lay-gray-500);letter-spacing:var(--lay-tracking-wide);margin-bottom:var(--lay-space-4);">
+            {{ trans('order.items_ordered') | default('المنتجات المطلوبة') }}
+          </p>
+          <div style="display:flex;flex-direction:column;gap:var(--lay-space-4);">
+            {% for item in order.items %}
+              <div style="display:grid;grid-template-columns:56px 1fr auto;gap:var(--lay-space-4);align-items:center;">
+                <div style="width:56px;height:56px;background:var(--lay-ivory-soft);overflow:hidden;">
+                  <img src="{{ item.image }}" alt="{{ item.name }}" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
+                </div>
+                <div>
+                  <p style="font-family:var(--lay-font-ar);font-size:var(--lay-fs-sm);font-weight:500;">{{ item.name }}</p>
+                  <p style="font-family:var(--lay-font-ar);font-size:var(--lay-fs-xs);color:var(--lay-gray-500);">
+                    {% if item.options %}
+                      {% for opt in item.options %}{{ opt.name }}: {{ opt.value }}{{ not loop.last ? ' &middot; ' : '' }}{% endfor %}
+                      &middot;
+                    {% endif %}
+                    x{{ item.quantity }}
+                  </p>
+                </div>
+                <p style="font-family:var(--lay-font-ar);font-size:var(--lay-fs-sm);font-weight:500;color:var(--lay-burgundy);">{{ item.total }}</p>
+              </div>
+              {% if not loop.last %}
+                <div style="height:1px;background:var(--lay-color-border);"></div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+
+        {# Totals #}
+        <div style="padding:0 var(--lay-space-6) var(--lay-space-6);">
+          <div style="border-top:1px solid var(--lay-color-border);padding-top:var(--lay-space-4);display:flex;flex-direction:column;gap:var(--lay-space-2);">
+            <div style="display:flex;justify-content:space-between;font-family:var(--lay-font-ar);font-size:var(--lay-fs-sm);color:var(--lay-color-text-muted);">
+              <span>{{ trans('order.subtotal') | default('المجموع الفرعي') }}</span>
+              <span>{{ order.sub_total }}</span>
+            </div>
+            {% if order.discount %}
+              <div style="display:flex;justify-content:space-between;font-family:var(--lay-font-ar);font-size:var(--lay-fs-sm);color:var(--lay-green);">
+                <span>{{ trans('order.discount') | default('الخصم') }}</span>
+                <span>- {{ order.discount }}</span>
+              </div>
+            {% endif %}
+            <div style="display:flex;justify-content:space-between;font-family:var(--lay-font-ar);font-size:var(--lay-fs-sm);color:var(--lay-color-text-muted);">
+              <span>{{ trans('order.shipping_carrier') | default('الشحن') }} ({{ order.shipping.carrier | default('') }})</span>
+              <span style="{% if order.shipping.cost == 0 %}color:var(--lay-green);font-weight:500;{% endif %}">
+                {{ order.shipping.cost == 0 ? trans('order.free_shipping') | default('مجاني') : order.shipping.cost }}
+              </span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-family:var(--lay-font-ar);font-size:var(--lay-fs-lg);font-weight:600;color:var(--lay-burgundy);border-top:2px solid var(--lay-burgundy);padding-top:var(--lay-space-3);margin-top:var(--lay-space-2);">
+              <span>{{ trans('order.total') | default('الإجمالي') }}</span>
+              <span>{{ order.total }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {# ── Two columns: Shipping + Payment ───────────── #}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--lay-space-4);margin-bottom:var(--lay-space-6);">
+
+        {# Shipping info #}
+        <div style="background:var(--lay-white);border:1px solid var(--lay-color-border);padding:var(--lay-space-6);">
+          <p style="font-family:var(--lay-font-ar);font-size:var(--lay-fs-xs);color:var(--lay-gray-500);letter-spacing:var(--lay-tracking-wide);margin-bottom:var(--lay-space-4);">
+            {{ trans('order.shipping_address') | default('عنوان الشحن') }}
+          </p>
+          <p style="font-family:var(--lay-font-ar);font-size:var(--lay-fs-sm);font-weight:500;margin-bottom:var(--lay-space-2);">{{ order.shipping.name }}</p>
+          <p style="font-family:var(--lay-font-ar);font-size:var(--lay-fs-sm);color:var(--lay-color-text-muted);line-height:1.8;">
+            {{ order.shipping.street }}<br>
+            {{ order.shipping.city }} {{ order.shipping.zipcode }}<br>
+            {{ order.shipping.phone }}
+          </p>
+        </div>
+
+        {# Payment info #}
+        <div style="background:var(--lay-white);border:1px solid var(--lay-color-border);padding:var(--lay-space-6);">
+          <p style="font-family:var(--lay-font-ar);font-size:var(--lay-fs-xs);color:var(--lay-gray-500);letter-spacing:var(--lay-tracking-wide);margin-bottom:var(--lay-space-4);">
+            {{ trans('order.payment_info') | default('معلومات الدفع') }}
+          </p>
+          <div style="display:flex;flex-direction:column;gap:var(--lay-space-3);">
+            <div style="display:flex;justify-content:space-between;font-family:var(--lay-font-ar);font-size:var(--lay-fs-sm);">
+              <span style="color:var(--lay-color-text-muted);">{{ trans('order.payment_method') | default('طريقة الدفع') }}</span>
+              <span style="font-weight:500;">{{ order.payment_method }}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-family:var(--lay-font-ar);font-size:var(--lay-fs-sm);">
+              <span style="color:var(--lay-color-text-muted);">{{ trans('order.order_date') | default('تاريخ الطلب') }}</span>
+              <span style="font-weight:500;">{{ order.date }}</span>
+            </div>
+            {% if order.estimated_delivery %}
+              <div style="display:flex;justify-content:space-between;font-family:var(--lay-font-ar);font-size:var(--lay-fs-sm);">
+                <span style="color:var(--lay-color-text-muted);">{{ trans('order.estimated_delivery') | default('التوصيل المتوقع') }}</span>
+                <span style="font-weight:500;">{{ order.estimated_delivery }}</span>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      {# ── Shipping Tracker ──────────────────────────── #}
+      <div class="lay-tracker">
+        <p class="lay-tracker__title">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0H6.375m11.25-3V6.75a1.125 1.125 0 0 0-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h.75"/></svg>
+          {{ trans('order.track_shipment') | default('تتبع الشحنة') }} — {{ order.shipping.carrier | default('') }}
+        </p>
+        <div class="lay-tracker__steps">
+          <div class="lay-tracker__step is-done">
+            <p class="lay-tracker__step-title">{{ trans('order.tracker_received') | default('تم استلام الطلب') }}</p>
+            <p class="lay-tracker__step-time">{{ order.date }}</p>
+          </div>
+          <div class="lay-tracker__step is-current">
+            <p class="lay-tracker__step-title">{{ trans('order.tracker_preparing') | default('جاري التجهيز') }}</p>
+            <p class="lay-tracker__step-time">{{ trans('order.tracker_preparing_desc') | default('يتم تحضير طلبك الآن') }}</p>
+          </div>
+          <div class="lay-tracker__step">
+            <p class="lay-tracker__step-title">{{ trans('order.tracker_handed') | default('تم التسليم لشركة الشحن') }}</p>
+            <p class="lay-tracker__step-time">{{ trans('order.tracker_soon') | default('قريباً') }}</p>
+          </div>
+          <div class="lay-tracker__step">
+            <p class="lay-tracker__step-title">{{ trans('order.tracker_on_way') | default('في الطريق إليك') }}</p>
+            <p class="lay-tracker__step-time">—</p>
+          </div>
+          <div class="lay-tracker__step">
+            <p class="lay-tracker__step-title">{{ trans('order.tracker_delivered') | default('تم التوصيل') }}</p>
+            <p class="lay-tracker__step-time">—</p>
+          </div>
+        </div>
+      </div>
+
+      {# ── Action Buttons ────────────────────────────── #}
+      <div style="display:flex;flex-direction:column;gap:var(--lay-space-3);max-width:360px;margin:0 auto var(--lay-space-8);">
+        <a href="{{ url('customer.orders') }}" class="lay-btn lay-btn--primary lay-btn--lg lay-btn--full">
+          {{ trans('order.track_order_btn') | default('تتبع الطلب') }}
+        </a>
+        <a href="{{ url('products.index') }}" class="lay-btn lay-btn--outline lay-btn--full">
+          {{ trans('order.continue_shopping') | default('متابعة التسوق') }}
+        </a>
+      </div>
+
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,133 @@
+{#
+  ============================================================================
+  Blog Page — المدونة
+  ============================================================================
+#}
+{% extends 'layouts/master.twig' %}
+
+{% block page_name %}blog{% endblock %}
+{% block body_class %}lay-page-blog{% endblock %}
+
+{% block title %}{{ trans('blog.page_title') | default('المدونة') }} — {{ store.name }}{% endblock %}
+
+{% block content %}
+
+  <section class="lay-info-page" style="padding:var(--lay-space-16,4rem) var(--lay-space-6,1.5rem);max-width:1200px;margin:0 auto;">
+
+    {# ── Header ─────────────────────────────────────────────── #}
+    <header style="text-align:center;margin-bottom:var(--lay-space-12,3rem);">
+      <p class="lay-section-label">{{ trans('blog.subtitle') | default('مقالات وإلهام') }}</p>
+      <h1 style="font-family:'Playfair Display',serif;font-size:clamp(1.75rem,4vw,2.75rem);font-weight:600;color:#0a0a0a;margin-bottom:var(--lay-space-4,1rem);">
+        {{ trans('blog.page_title') | default('المدونة') }}
+      </h1>
+      <div class="lay-divider lay-divider--center"></div>
+    </header>
+
+    {# ── Blog Grid ──────────────────────────────────────────── #}
+    <div class="lay-blog-grid">
+
+      {% set posts = salla.blog.getAll() %}
+
+      {% if posts|length > 0 %}
+        {% for post in posts %}
+          <article class="lay-blog-card">
+            <a href="{{ post.url }}" class="lay-blog-card__link-wrap" style="text-decoration:none;color:inherit;display:block;">
+              {% if post.image %}
+                <img src="{{ post.image }}" alt="{{ post.title }}" class="lay-blog-card__image">
+              {% else %}
+                <div class="lay-blog-card__image" style="aspect-ratio:16/10;background:linear-gradient(135deg,#EDE8DF 0%,#d9d4cb 100%);display:flex;align-items:center;justify-content:center;color:#8a8680;font-family:'Noto Kufi Arabic',sans-serif;font-size:0.875rem;">
+                  {{ trans('blog.image_placeholder') | default('صورة المقال') }}
+                </div>
+              {% endif %}
+              <div class="lay-blog-card__body">
+                <span class="lay-blog-card__date">{{ post.date }}</span>
+                <h2 class="lay-blog-card__title">{{ post.title }}</h2>
+                <p class="lay-blog-card__excerpt">{{ post.excerpt }}</p>
+                <span class="lay-blog-card__link">{{ trans('blog.read_more') | default('اقرأي المزيد') }}</span>
+              </div>
+            </a>
+          </article>
+        {% endfor %}
+
+      {% else %}
+
+        {# ── Static Fallback Cards ──────────────────────────── #}
+        <article class="lay-blog-card">
+          <div class="lay-blog-card__image" style="aspect-ratio:16/10;background:linear-gradient(135deg,#EDE8DF 0%,#d9d4cb 100%);display:flex;align-items:center;justify-content:center;color:#8a8680;font-family:'Noto Kufi Arabic',sans-serif;font-size:0.875rem;">
+            {{ trans('blog.image_placeholder') | default('صورة المقال') }}
+          </div>
+          <div class="lay-blog-card__body">
+            <span class="lay-blog-card__date">{{ trans('blog.card1_date') | default('١٥ أبريل ٢٠٢٦') }}</span>
+            <h2 class="lay-blog-card__title">{{ trans('blog.card1_title') | default('٥ طرق لتنسيق العباءة في المناسبات') }}</h2>
+            <p class="lay-blog-card__excerpt">{{ trans('blog.card1_excerpt') | default('اكتشفي كيف تحوّلين عباءتك إلى إطلالة مميزة تناسب مختلف المناسبات من حفلات الزفاف إلى العزائم الرسمية مع لمسات بسيطة.') }}</p>
+            <a href="#" class="lay-blog-card__link">{{ trans('blog.read_more') | default('اقرأي المزيد') }}</a>
+          </div>
+        </article>
+
+        <article class="lay-blog-card">
+          <div class="lay-blog-card__image" style="aspect-ratio:16/10;background:linear-gradient(135deg,#EDE8DF 0%,#d9d4cb 100%);display:flex;align-items:center;justify-content:center;color:#8a8680;font-family:'Noto Kufi Arabic',sans-serif;font-size:0.875rem;">
+            {{ trans('blog.image_placeholder') | default('صورة المقال') }}
+          </div>
+          <div class="lay-blog-card__body">
+            <span class="lay-blog-card__date">{{ trans('blog.card2_date') | default('٨ أبريل ٢٠٢٦') }}</span>
+            <h2 class="lay-blog-card__title">{{ trans('blog.card2_title') | default('دليلك لاختيار القماش المثالي') }}</h2>
+            <p class="lay-blog-card__excerpt">{{ trans('blog.card2_excerpt') | default('تعرفي على أنواع الأقمشة المختلفة وكيف تختارين القماش الأنسب لكل موسم ومناسبة. من الكريب الفاخر إلى الشيفون الناعم.') }}</p>
+            <a href="#" class="lay-blog-card__link">{{ trans('blog.read_more') | default('اقرأي المزيد') }}</a>
+          </div>
+        </article>
+
+        <article class="lay-blog-card">
+          <div class="lay-blog-card__image" style="aspect-ratio:16/10;background:linear-gradient(135deg,#EDE8DF 0%,#d9d4cb 100%);display:flex;align-items:center;justify-content:center;color:#8a8680;font-family:'Noto Kufi Arabic',sans-serif;font-size:0.875rem;">
+            {{ trans('blog.image_placeholder') | default('صورة المقال') }}
+          </div>
+          <div class="lay-blog-card__body">
+            <span class="lay-blog-card__date">{{ trans('blog.card3_date') | default('١ أبريل ٢٠٢٦') }}</span>
+            <h2 class="lay-blog-card__title">{{ trans('blog.card3_title') | default('أحدث صيحات العبايات لعام ٢٠٢٦') }}</h2>
+            <p class="lay-blog-card__excerpt">{{ trans('blog.card3_excerpt') | default('من الألوان الجريئة إلى التطريز الراقي، استعرضي أبرز صيحات العبايات هذا العام وكيف نجسّدها في مجموعاتنا.') }}</p>
+            <a href="#" class="lay-blog-card__link">{{ trans('blog.read_more') | default('اقرأي المزيد') }}</a>
+          </div>
+        </article>
+
+        <article class="lay-blog-card">
+          <div class="lay-blog-card__image" style="aspect-ratio:16/10;background:linear-gradient(135deg,#EDE8DF 0%,#d9d4cb 100%);display:flex;align-items:center;justify-content:center;color:#8a8680;font-family:'Noto Kufi Arabic',sans-serif;font-size:0.875rem;">
+            {{ trans('blog.image_placeholder') | default('صورة المقال') }}
+          </div>
+          <div class="lay-blog-card__body">
+            <span class="lay-blog-card__date">{{ trans('blog.card4_date') | default('٢٥ مارس ٢٠٢٦') }}</span>
+            <h2 class="lay-blog-card__title">{{ trans('blog.card4_title') | default('كيف تحافظين على عباءتك لسنوات') }}</h2>
+            <p class="lay-blog-card__excerpt">{{ trans('blog.card4_excerpt') | default('نصائح عملية للعناية بعباءتك والحفاظ على جمالها لأطول فترة ممكنة. من الغسيل الصحيح إلى التخزين المثالي.') }}</p>
+            <a href="#" class="lay-blog-card__link">{{ trans('blog.read_more') | default('اقرأي المزيد') }}</a>
+          </div>
+        </article>
+
+        <article class="lay-blog-card">
+          <div class="lay-blog-card__image" style="aspect-ratio:16/10;background:linear-gradient(135deg,#EDE8DF 0%,#d9d4cb 100%);display:flex;align-items:center;justify-content:center;color:#8a8680;font-family:'Noto Kufi Arabic',sans-serif;font-size:0.875rem;">
+            {{ trans('blog.image_placeholder') | default('صورة المقال') }}
+          </div>
+          <div class="lay-blog-card__body">
+            <span class="lay-blog-card__date">{{ trans('blog.card5_date') | default('١٨ مارس ٢٠٢٦') }}</span>
+            <h2 class="lay-blog-card__title">{{ trans('blog.card5_title') | default('الفرق بين الكريب والشيفون') }}</h2>
+            <p class="lay-blog-card__excerpt">{{ trans('blog.card5_excerpt') | default('مقارنة شاملة بين أشهر أقمشة العبايات لمساعدتك في اتخاذ القرار المناسب. تعرفي على مميزات كل قماش واستخداماته.') }}</p>
+            <a href="#" class="lay-blog-card__link">{{ trans('blog.read_more') | default('اقرأي المزيد') }}</a>
+          </div>
+        </article>
+
+        <article class="lay-blog-card">
+          <div class="lay-blog-card__image" style="aspect-ratio:16/10;background:linear-gradient(135deg,#EDE8DF 0%,#d9d4cb 100%);display:flex;align-items:center;justify-content:center;color:#8a8680;font-family:'Noto Kufi Arabic',sans-serif;font-size:0.875rem;">
+            {{ trans('blog.image_placeholder') | default('صورة المقال') }}
+          </div>
+          <div class="lay-blog-card__body">
+            <span class="lay-blog-card__date">{{ trans('blog.card6_date') | default('١٠ مارس ٢٠٢٦') }}</span>
+            <h2 class="lay-blog-card__title">{{ trans('blog.card6_title') | default('العباءة: من التقليد إلى العصرية') }}</h2>
+            <p class="lay-blog-card__excerpt">{{ trans('blog.card6_excerpt') | default('رحلة العباءة عبر الزمن وكيف تطورت من ثوب تقليدي بسيط إلى قطعة أزياء عالمية تجمع بين الأصالة والحداثة.') }}</p>
+            <a href="#" class="lay-blog-card__link">{{ trans('blog.read_more') | default('اقرأي المزيد') }}</a>
+          </div>
+        </article>
+
+      {% endif %}
+
+    </div>
+
+  </section>
+
+{% endblock %}

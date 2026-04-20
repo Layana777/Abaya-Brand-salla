@@ -1,0 +1,137 @@
+{
+  "name": {
+    "ar": "لاي لاين",
+    "en": "LAY LINE"
+  },
+  "description": {
+    "ar": "قالب أنيق ومتجاوب مصمم لعلامات الأزياء الفاخرة والعبايات العصرية، مستوحى من الحد الأدنى الرفيع بلمسات فخامة.",
+    "en": "An elegant, responsive Twilight theme crafted for luxury fashion brands and modern abaya collections, inspired by refined minimalism with couture touches."
+  },
+  "version": "1.0.0",
+  "author": {
+    "name": "Layana Almutawa",
+    "email": "hello@layline.com",
+    "url": "https://instagram.com/liya.line"
+  },
+  "support": {
+    "email": "hello@layline.com",
+    "url": "https://instagram.com/liya.line"
+  },
+  "keywords": [
+    "fashion",
+    "luxury",
+    "abaya",
+    "minimal",
+    "editorial",
+    "rtl",
+    "arabic"
+  ],
+  "pages": [
+    "index",
+    "product.details",
+    "products.index",
+    "cart",
+    "checkout.index",
+    "page",
+    "404",
+    "customer.login",
+    "customer.register",
+    "customer.account",
+    "customer.orders",
+    "customer.wishlist",
+    "customer.addresses",
+    "about",
+    "contact",
+    "faq",
+    "blog",
+    "policies",
+    "search",
+    "order-success",
+    "payment-failed"
+  ],
+  "settings": [
+    {
+      "id": "colors",
+      "type": "section",
+      "label": {
+        "ar": "الألوان",
+        "en": "Colors"
+      },
+      "settings": [
+        {
+          "id": "primary_color",
+          "type": "color",
+          "label": {
+            "ar": "اللون الأساسي (عنابي)",
+            "en": "Primary Color (Burgundy)"
+          },
+          "default": "#380e0f"
+        },
+        {
+          "id": "accent_color",
+          "type": "color",
+          "label": {
+            "ar": "لون الخلفية (عاجي)",
+            "en": "Background Accent (Ivory)"
+          },
+          "default": "#F5F1EA"
+        },
+        {
+          "id": "text_color",
+          "type": "color",
+          "label": {
+            "ar": "لون النص",
+            "en": "Text Color"
+          },
+          "default": "#1a1a1a"
+        }
+      ]
+    },
+    {
+      "id": "branding",
+      "type": "section",
+      "label": {
+        "ar": "الهوية البصرية",
+        "en": "Branding"
+      },
+      "settings": [
+        {
+          "id": "hero_tagline_ar",
+          "type": "text",
+          "label": {
+            "ar": "شعار البطل (عربي)",
+            "en": "Hero Tagline (Arabic)"
+          },
+          "default": "أناقة في كل خط"
+        },
+        {
+          "id": "hero_tagline_en",
+          "type": "text",
+          "label": {
+            "ar": "شعار البطل (إنجليزي)",
+            "en": "Hero Tagline (English)"
+          },
+          "default": "ELEGANCE IN EVERY LINE"
+        },
+        {
+          "id": "instagram_url",
+          "type": "url",
+          "label": {
+            "ar": "رابط انستقرام",
+            "en": "Instagram URL"
+          },
+          "default": "https://instagram.com/liya.line"
+        },
+        {
+          "id": "whatsapp_number",
+          "type": "text",
+          "label": {
+            "ar": "رقم واتساب",
+            "en": "WhatsApp Number"
+          },
+          "default": ""
+        }
+      ]
+    }
+  ]
+}

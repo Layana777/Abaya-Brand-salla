@@ -1,0 +1,147 @@
+{#
+  ============================================================================
+  Policies Page — السياسات والشروط
+  ============================================================================
+#}
+{% extends 'layouts/master.twig' %}
+
+{% block page_name %}policies{% endblock %}
+{% block body_class %}lay-page-policies{% endblock %}
+
+{% block title %}{{ trans('policies.page_title') | default('السياسات والشروط') }} — {{ store.name }}{% endblock %}
+
+{% block content %}
+
+  <section class="lay-info-page" style="padding:var(--lay-space-16,4rem) var(--lay-space-6,1.5rem);max-width:900px;margin:0 auto;">
+
+    {# ── Header ─────────────────────────────────────────────── #}
+    <header style="text-align:center;margin-bottom:var(--lay-space-12,3rem);">
+      <p class="lay-section-label">{{ trans('policies.subtitle') | default('معلومات مهمة') }}</p>
+      <h1 style="font-family:'Playfair Display',serif;font-size:clamp(1.75rem,4vw,2.75rem);font-weight:600;color:#0a0a0a;margin-bottom:var(--lay-space-4,1rem);">
+        {{ trans('policies.page_title') | default('السياسات والشروط') }}
+      </h1>
+      <div class="lay-divider lay-divider--center"></div>
+    </header>
+
+    {# ── Tabs ────────────────────────────────────────────────── #}
+    <div class="lay-policy-tabs">
+      <button class="lay-policy-tabs__btn is-active" data-tab="exchange" type="button">
+        {{ trans('policies.tab_exchange') | default('سياسة الاستبدال') }}
+      </button>
+      <button class="lay-policy-tabs__btn" data-tab="privacy" type="button">
+        {{ trans('policies.tab_privacy') | default('سياسة الخصوصية') }}
+      </button>
+      <button class="lay-policy-tabs__btn" data-tab="terms" type="button">
+        {{ trans('policies.tab_terms') | default('الشروط والأحكام') }}
+      </button>
+      <button class="lay-policy-tabs__btn" data-tab="shipping" type="button">
+        {{ trans('policies.tab_shipping') | default('الشحن والتوصيل') }}
+      </button>
+    </div>
+
+    {# ── Tab 1: Exchange Policy ──────────────────────────────── #}
+    <div class="lay-policy-content is-active" data-content="exchange">
+      <h3>{{ trans('policies.exchange_conditions_title') | default('شروط الاستبدال') }}</h3>
+      <p>{{ trans('policies.exchange_conditions_intro') | default('نحرص في لاي لاين على رضاكِ التام عن مشترياتك. يمكنكِ استبدال أي منتج خلال ٧ أيام من تاريخ الاستلام وفقاً للشروط التالية:') }}</p>
+      <ul>
+        <li>{{ trans('policies.exchange_cond1') | default('أن يكون المنتج بحالته الأصلية دون استخدام أو غسيل') }}</li>
+        <li>{{ trans('policies.exchange_cond2') | default('أن تكون بطاقة السعر والتغليف الأصلي متوفرين') }}</li>
+        <li>{{ trans('policies.exchange_cond3') | default('إرفاق فاتورة الشراء أو رقم الطلب') }}</li>
+        <li>{{ trans('policies.exchange_cond4') | default('لا يشمل الاستبدال المنتجات المخفضة أو المصنوعة حسب الطلب') }}</li>
+      </ul>
+      <h3>{{ trans('policies.return_title') | default('شروط الاسترجاع') }}</h3>
+      <p>{{ trans('policies.return_text') | default('يمكنكِ طلب استرجاع المبلغ خلال ٣ أيام من تاريخ الاستلام بنفس شروط الاستبدال. يتم إعادة المبلغ بنفس طريقة الدفع الأصلية خلال ٥-١٠ أيام عمل.') }}</p>
+      <ul>
+        <li>{{ trans('policies.return_cond1') | default('يتحمل العميل تكلفة شحن الإرجاع') }}</li>
+        <li>{{ trans('policies.return_cond2') | default('يتم فحص المنتج قبل الموافقة على الاسترجاع') }}</li>
+        <li>{{ trans('policies.return_cond3') | default('في حالة وجود عيب مصنعي، نتحمل تكلفة الشحن بالكامل') }}</li>
+      </ul>
+      <h3>{{ trans('policies.exchange_how_title') | default('كيفية طلب الاستبدال أو الاسترجاع') }}</h3>
+      <p>{{ trans('policies.exchange_how_text') | default('تواصلي معنا عبر الواتساب أو البريد الإلكتروني مع ذكر رقم الطلب وسبب الاستبدال أو الاسترجاع. سيتواصل معك فريقنا خلال ٢٤ ساعة لترتيب العملية.') }}</p>
+    </div>
+
+    {# ── Tab 2: Privacy Policy ───────────────────────────────── #}
+    <div class="lay-policy-content" data-content="privacy">
+      <h3>{{ trans('policies.privacy_collect_title') | default('جمع المعلومات') }}</h3>
+      <p>{{ trans('policies.privacy_collect_intro') | default('نجمع المعلومات التي تقدمينها طوعاً عند إنشاء حساب أو إتمام عملية شراء. تشمل هذه المعلومات:') }}</p>
+      <ul>
+        <li>{{ trans('policies.privacy_collect1') | default('الاسم الكامل ومعلومات الاتصال (البريد الإلكتروني، رقم الجوال)') }}</li>
+        <li>{{ trans('policies.privacy_collect2') | default('عنوان الشحن والفوترة') }}</li>
+        <li>{{ trans('policies.privacy_collect3') | default('سجل الطلبات والمشتريات') }}</li>
+        <li>{{ trans('policies.privacy_collect4') | default('معلومات الجهاز والمتصفح لتحسين تجربة التصفح') }}</li>
+      </ul>
+      <h3>{{ trans('policies.privacy_use_title') | default('استخدام المعلومات') }}</h3>
+      <p>{{ trans('policies.privacy_use_intro') | default('نستخدم معلوماتك الشخصية للأغراض التالية:') }}</p>
+      <ul>
+        <li>{{ trans('policies.privacy_use1') | default('معالجة الطلبات وإتمام عمليات الشحن') }}</li>
+        <li>{{ trans('policies.privacy_use2') | default('التواصل معكِ بخصوص طلباتك وحسابك') }}</li>
+        <li>{{ trans('policies.privacy_use3') | default('إرسال العروض والتحديثات (بموافقتك المسبقة)') }}</li>
+        <li>{{ trans('policies.privacy_use4') | default('تحسين خدماتنا وتجربة المستخدم') }}</li>
+      </ul>
+      <h3>{{ trans('policies.privacy_protect_title') | default('حماية المعلومات') }}</h3>
+      <p>{{ trans('policies.privacy_protect_text') | default('نلتزم بحماية بياناتك الشخصية باستخدام تقنيات تشفير متقدمة. لا نشارك معلوماتك مع أطراف ثالثة إلا عند الضرورة لإتمام الخدمة (مثل شركات الشحن ومعالجة الدفع).') }}</p>
+      <h3>{{ trans('policies.privacy_rights_title') | default('حقوقك') }}</h3>
+      <p>{{ trans('policies.privacy_rights_text') | default('يحق لكِ في أي وقت طلب الاطلاع على بياناتك الشخصية أو تعديلها أو حذفها. تواصلي معنا عبر البريد الإلكتروني لأي طلب متعلق ببياناتك.') }}</p>
+    </div>
+
+    {# ── Tab 3: Terms & Conditions ───────────────────────────── #}
+    <div class="lay-policy-content" data-content="terms">
+      <h3>{{ trans('policies.terms_accept_title') | default('القبول بالشروط') }}</h3>
+      <p>{{ trans('policies.terms_accept_text') | default('باستخدامك لموقع لاي لاين، فإنك توافقين على هذه الشروط والأحكام بالكامل. إذا كنتِ لا توافقين على أي جزء من هذه الشروط، يُرجى عدم استخدام الموقع.') }}</p>
+      <h3>{{ trans('policies.terms_products_title') | default('المنتجات والأسعار') }}</h3>
+      <ul>
+        <li>{{ trans('policies.terms_products1') | default('جميع الأسعار المعروضة بالريال السعودي وتشمل ضريبة القيمة المضافة') }}</li>
+        <li>{{ trans('policies.terms_products2') | default('نحتفظ بحق تعديل الأسعار دون إشعار مسبق') }}</li>
+        <li>{{ trans('policies.terms_products3') | default('الصور المعروضة قد تختلف قليلاً عن المنتج الفعلي بسبب إعدادات الشاشة') }}</li>
+        <li>{{ trans('policies.terms_products4') | default('توفر المنتجات يخضع للمخزون المتاح') }}</li>
+      </ul>
+      <h3>{{ trans('policies.terms_ip_title') | default('حقوق الملكية الفكرية') }}</h3>
+      <p>{{ trans('policies.terms_ip_text') | default('جميع المحتويات المعروضة على الموقع من تصاميم وصور ونصوص وشعارات هي ملكية حصرية لشركة لاي لاين ومحمية بموجب قوانين حقوق الملكية الفكرية. يُمنع نسخها أو استخدامها دون إذن خطي مسبق.') }}</p>
+      <h3>{{ trans('policies.terms_liability_title') | default('تحديد المسؤولية') }}</h3>
+      <p>{{ trans('policies.terms_liability_text') | default('لا تتحمل لاي لاين أي مسؤولية عن أضرار غير مباشرة ناتجة عن استخدام الموقع أو عدم القدرة على استخدامه. نسعى لتقديم معلومات دقيقة لكننا لا نضمن خلو الموقع من الأخطاء التقنية.') }}</p>
+    </div>
+
+    {# ── Tab 4: Shipping ─────────────────────────────────────── #}
+    <div class="lay-policy-content" data-content="shipping">
+      <h3>{{ trans('policies.shipping_areas_title') | default('مناطق الشحن') }}</h3>
+      <p>{{ trans('policies.shipping_areas_text') | default('نوفر خدمة الشحن لجميع مناطق المملكة العربية السعودية، بالإضافة إلى عدد من دول الخليج العربي.') }}</p>
+      <h3>{{ trans('policies.shipping_duration_title') | default('مدة التوصيل') }}</h3>
+      <ul>
+        <li>{{ trans('policies.shipping_dur1') | default('الرياض: ١-٢ يوم عمل') }}</li>
+        <li>{{ trans('policies.shipping_dur2') | default('المنطقة الوسطى: ٢-٣ أيام عمل') }}</li>
+        <li>{{ trans('policies.shipping_dur3') | default('باقي مناطق المملكة: ٣-٥ أيام عمل') }}</li>
+        <li>{{ trans('policies.shipping_dur4') | default('دول الخليج: ٥-٧ أيام عمل') }}</li>
+        <li>{{ trans('policies.shipping_dur5') | default('الشحن الدولي: ٧-١٤ يوم عمل') }}</li>
+      </ul>
+      <h3>{{ trans('policies.shipping_fees_title') | default('رسوم الشحن') }}</h3>
+      <ul>
+        <li>{{ trans('policies.shipping_fee1') | default('شحن مجاني للطلبات فوق ٣٠٠ ر.س داخل المملكة') }}</li>
+        <li>{{ trans('policies.shipping_fee2') | default('رسوم ثابتة ٣٠ ر.س للطلبات أقل من ٣٠٠ ر.س') }}</li>
+        <li>{{ trans('policies.shipping_fee3') | default('رسوم الشحن الدولي تُحسب حسب الوزن والوجهة') }}</li>
+      </ul>
+      <h3>{{ trans('policies.shipping_tracking_title') | default('تتبع الشحنة') }}</h3>
+      <p>{{ trans('policies.shipping_tracking_text') | default('بعد شحن طلبك، ستصلك رسالة نصية وبريد إلكتروني يحتوي على رقم التتبع. يمكنك متابعة حالة شحنتك من خلال الرابط المرفق أو من صفحة "حسابي" في الموقع.') }}</p>
+      <h3>{{ trans('policies.shipping_notes_title') | default('ملاحظات مهمة') }}</h3>
+      <ul>
+        <li>{{ trans('policies.shipping_note1') | default('أيام العمل لا تشمل الجمعة والسبت والعطل الرسمية') }}</li>
+        <li>{{ trans('policies.shipping_note2') | default('قد تتأخر الشحنات في فترات الذروة (رمضان، الأعياد)') }}</li>
+        <li>{{ trans('policies.shipping_note3') | default('يُرجى التأكد من صحة عنوان الشحن ورقم الجوال لتجنب التأخير') }}</li>
+      </ul>
+    </div>
+
+  </section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.querySelectorAll('.lay-policy-tabs__btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.lay-policy-tabs__btn').forEach(b => b.classList.remove('is-active'));
+    document.querySelectorAll('.lay-policy-content').forEach(c => c.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    document.querySelector('[data-content="' + btn.dataset.tab + '"]').classList.add('is-active');
+  });
+});
+</script>
+{% endblock %}

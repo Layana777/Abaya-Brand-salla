@@ -1,0 +1,210 @@
+{#
+  ============================================================================
+  Products Index — قائمة المنتجات
+  ============================================================================
+  عرض جميع منتجات المتجر مع فلاتر جانبية وأدوات الفرز والتصفح
+  ============================================================================
+#}
+{% extends 'layouts/master.twig' %}
+
+{% block page_name %}products{% endblock %}
+{% block body_class %}lay-page-shop{% endblock %}
+
+{% block title %}{{ trans('shop.title') | default('المجموعة') }} — {{ store.name }}{% endblock %}
+
+{% block content %}
+
+  {# ── BREADCRUMB ─────────────────────────────────────────── #}
+  <nav class="lay-breadcrumb" aria-label="{{ trans('common.breadcrumb') | default('مسار التنقل') }}">
+    <ol class="lay-breadcrumb__list">
+      <li><a href="{{ url('home') }}">{{ trans('nav.home') | default('الرئيسية') }}</a></li>
+      <li aria-hidden="true">/</li>
+      <li aria-current="page">{{ trans('nav.shop') | default('المتجر') }}</li>
+    </ol>
+  </nav>
+
+  <section class="lay-shop">
+    <div class="lay-shop__container">
+
+      {# ── PAGE HEADER ──────────────────────────────────────── #}
+      <header class="lay-shop__header">
+        <p class="lay-section-label">{{ trans('shop.label') | default('المجموعة') }}</p>
+        <h1 class="lay-shop__title">{{ trans('shop.heading') | default('قطعنا المميزة') }}</h1>
+        <p style="font-family:var(--lay-font-ar);font-size:var(--lay-fs-sm);color:var(--lay-color-text-muted);margin-top:var(--lay-space-2);">
+          {{ trans('shop.subtitle') | default('اكتشفي تشكيلتنا المنتقاة بعناية من العبايات الفاخرة') }}
+        </p>
+        <div class="lay-divider lay-divider--center"></div>
+      </header>
+
+      {# ── TOOLBAR ──────────────────────────────────────────── #}
+      <div class="lay-shop__toolbar">
+        <p class="lay-shop__count">
+          {{ trans('shop.count', { count: products.total | default(0) }) | default((products.total | default(0)) ~ ' قطعة') }}
+        </p>
+        <div style="display:flex;align-items:center;gap:var(--lay-space-4);">
+          {# Mobile filter toggle #}
+          <button class="lay-filters-toggle" onclick="document.querySelector('.lay-filters').classList.toggle('is-open')">
+            <svg class="lay-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" style="width:18px;height:18px;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75"/>
+            </svg>
+            {{ trans('shop.filter') | default('تصفية') }}
+          </button>
+          <div class="lay-shop__sort">
+            <label for="sort-select" class="lay-section-label">{{ trans('shop.sort') | default('ترتيب حسب') }}</label>
+            <select id="sort-select" onchange="window.location.href = this.value">
+              <option value="?sort=featured">{{ trans('shop.sort_featured') | default('المميزة') }}</option>
+              <option value="?sort=newest">{{ trans('shop.sort_newest') | default('الأحدث') }}</option>
+              <option value="?sort=price-asc">{{ trans('shop.sort_price_asc') | default('السعر: من الأقل') }}</option>
+              <option value="?sort=price-desc">{{ trans('shop.sort_price_desc') | default('السعر: من الأعلى') }}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      {# ── TWO-COLUMN LAYOUT ────────────────────────────────── #}
+      <div class="lay-shop__layout">
+
+        {# ── LEFT: FILTER SIDEBAR ─────────────────────────────── #}
+        <aside class="lay-filters">
+          <h2 class="lay-filters__title">{{ trans('shop.filter') | default('تصفية') }}</h2>
+
+          {# Category Filter #}
+          {% if categories is defined and categories|length > 0 %}
+            <div class="lay-filter-group">
+              <span class="lay-filter-group__label">{{ trans('shop.filter_category') | default('التصنيف') }}</span>
+              <div class="lay-filter-group__options">
+                {% for category in categories %}
+                  <label class="lay-filter-check">
+                    <input type="checkbox" name="category[]" value="{{ category.id }}">
+                    <span>{{ category.name }}</span>
+                    {% if category.products_count is defined %}
+                      <span class="lay-filter-check__count">({{ category.products_count }})</span>
+                    {% endif %}
+                  </label>
+                {% endfor %}
+              </div>
+            </div>
+          {% else %}
+            <div class="lay-filter-group">
+              <span class="lay-filter-group__label">{{ trans('shop.filter_category') | default('التصنيف') }}</span>
+              <div class="lay-filter-group__options">
+                <label class="lay-filter-check">
+                  <input type="checkbox" name="category[]">
+                  <span>{{ trans('shop.cat_daily') | default('عبايات يومية') }}</span>
+                </label>
+                <label class="lay-filter-check">
+                  <input type="checkbox" name="category[]">
+                  <span>{{ trans('shop.cat_occasions') | default('عبايات مناسبات') }}</span>
+                </label>
+                <label class="lay-filter-check">
+                  <input type="checkbox" name="category[]">
+                  <span>{{ trans('shop.cat_evening') | default('عبايات سهرة') }}</span>
+                </label>
+              </div>
+            </div>
+          {% endif %}
+
+          {# Color Swatches #}
+          <div class="lay-filter-group">
+            <span class="lay-filter-group__label">{{ trans('shop.filter_color') | default('اللون') }}</span>
+            <div class="lay-color-swatches">
+              <button class="lay-color-swatch" style="background:#0a0a0a;" title="{{ trans('colors.black') | default('أسود') }}" aria-label="{{ trans('colors.black') | default('أسود') }}"></button>
+              <button class="lay-color-swatch" style="background:#380e0f;" title="{{ trans('colors.burgundy') | default('عنابي') }}" aria-label="{{ trans('colors.burgundy') | default('عنابي') }}"></button>
+              <button class="lay-color-swatch" style="background:#1a2744;" title="{{ trans('colors.navy') | default('كحلي') }}" aria-label="{{ trans('colors.navy') | default('كحلي') }}"></button>
+              <button class="lay-color-swatch" style="background:#c9b99a;" title="{{ trans('colors.beige') | default('بيج') }}" aria-label="{{ trans('colors.beige') | default('بيج') }}"></button>
+              <button class="lay-color-swatch" style="background:#ffffff;border:1px solid #ddd;" title="{{ trans('colors.white') | default('أبيض') }}" aria-label="{{ trans('colors.white') | default('أبيض') }}"></button>
+            </div>
+          </div>
+
+          {# Size Filter #}
+          <div class="lay-filter-group">
+            <span class="lay-filter-group__label">{{ trans('shop.filter_size') | default('المقاس') }}</span>
+            <div class="lay-filter-group__options">
+              <label class="lay-filter-check">
+                <input type="checkbox" name="size[]" value="XS">
+                <span>XS</span>
+              </label>
+              <label class="lay-filter-check">
+                <input type="checkbox" name="size[]" value="S">
+                <span>S</span>
+              </label>
+              <label class="lay-filter-check">
+                <input type="checkbox" name="size[]" value="M">
+                <span>M</span>
+              </label>
+              <label class="lay-filter-check">
+                <input type="checkbox" name="size[]" value="L">
+                <span>L</span>
+              </label>
+              <label class="lay-filter-check">
+                <input type="checkbox" name="size[]" value="XL">
+                <span>XL</span>
+              </label>
+            </div>
+          </div>
+
+          {# Fabric Filter #}
+          <div class="lay-filter-group">
+            <span class="lay-filter-group__label">{{ trans('shop.filter_fabric') | default('القماش') }}</span>
+            <div class="lay-filter-group__options">
+              <label class="lay-filter-check">
+                <input type="checkbox" name="fabric[]" value="crepe">
+                <span>{{ trans('fabric.crepe') | default('كريب') }}</span>
+              </label>
+              <label class="lay-filter-check">
+                <input type="checkbox" name="fabric[]" value="chiffon">
+                <span>{{ trans('fabric.chiffon') | default('شيفون') }}</span>
+              </label>
+              <label class="lay-filter-check">
+                <input type="checkbox" name="fabric[]" value="silk">
+                <span>{{ trans('fabric.silk') | default('حرير') }}</span>
+              </label>
+              <label class="lay-filter-check">
+                <input type="checkbox" name="fabric[]" value="cotton">
+                <span>{{ trans('fabric.cotton') | default('قطن') }}</span>
+              </label>
+            </div>
+          </div>
+
+          {# Price Range #}
+          <div class="lay-filter-group">
+            <span class="lay-filter-group__label">{{ trans('shop.filter_price') | default('السعر') }}</span>
+            <div class="lay-filter-price">
+              <input type="number" name="price_from" placeholder="{{ trans('shop.price_from') | default('من') }}" min="0" aria-label="{{ trans('shop.price_from') | default('السعر من') }}">
+              <span>&mdash;</span>
+              <input type="number" name="price_to" placeholder="{{ trans('shop.price_to') | default('إلى') }}" min="0" aria-label="{{ trans('shop.price_to') | default('السعر إلى') }}">
+            </div>
+          </div>
+
+          <button class="lay-filters__clear">{{ trans('shop.clear_filters') | default('مسح الفلاتر') }}</button>
+        </aside>
+
+        {# ── RIGHT: PRODUCT GRID ──────────────────────────────── #}
+        {% if products and products|length > 0 %}
+          <div class="lay-shop__grid">
+            {% for product in products %}
+              {% include 'components/product-card.twig' with { product: product } %}
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="lay-products__empty">
+            <h2>{{ trans('shop.empty_title') | default('لا توجد منتجات حالياً') }}</h2>
+            <p>{{ trans('shop.empty_text') | default('مجموعتنا الأولى قادمة قريباً — ترقبوا الإطلاق') }}</p>
+            <a href="{{ url('home') }}" class="lay-btn lay-btn--outline" style="margin-top:var(--lay-space-8);display:inline-block;">
+              {{ trans('common.back_home') | default('العودة للرئيسية') }}
+            </a>
+          </div>
+        {% endif %}
+
+      </div>
+
+      {# ── PAGINATION ───────────────────────────────────────── #}
+      {% if pagination %}
+        <nav class="lay-shop__pagination" aria-label="{{ trans('common.pagination') | default('صفحات') }}">
+          {{ pagination | raw }}
+        </nav>
+      {% endif %}
+
+    </div>
+  </section>
+{% endblock %}

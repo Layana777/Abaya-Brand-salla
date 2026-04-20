@@ -1,0 +1,101 @@
+{#
+  ============================================================================
+  Search Page — البحث
+  ============================================================================
+#}
+{% extends 'layouts/master.twig' %}
+
+{% block page_name %}search{% endblock %}
+{% block body_class %}lay-page-search{% endblock %}
+
+{% block title %}{{ trans('search.page_title') | default('البحث') }} — {{ store.name }}{% endblock %}
+
+{% block content %}
+
+  <section class="lay-shop">
+    <div class="lay-shop__container">
+
+      {# ── Header ───────────────────────────────────────────── #}
+      <header class="lay-shop__header" style="margin-bottom:var(--lay-space-8,2rem);">
+        <h1 class="lay-shop__title" style="font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2.25rem);font-weight:600;text-align:center;margin-bottom:var(--lay-space-8,2rem);">
+          {{ trans('search.page_title') | default('البحث') }}
+        </h1>
+      </header>
+
+      {# ── Search Bar ───────────────────────────────────────── #}
+      <form action="{{ url('search') }}" method="get" class="lay-search-bar">
+        <svg class="lay-search-bar__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/>
+        </svg>
+        <input type="search" name="q" class="lay-search-bar__input"
+               placeholder="{{ trans('search.placeholder') | default('ابحثي عن منتج...') }}"
+               value="{{ query }}" autofocus>
+      </form>
+
+      {# ── Results ──────────────────────────────────────────── #}
+      {% if query %}
+
+        {% if products|length > 0 %}
+          <p class="lay-shop__count" style="text-align:center;margin-bottom:var(--lay-space-8,2rem);font-family:'Noto Kufi Arabic',sans-serif;color:#555;">
+            {{ products|length }} {{ trans('search.results_for') | default('نتائج لـ') }} &laquo;{{ query }}&raquo;
+          </p>
+
+          <div class="lay-shop__grid">
+            {% for product in products %}
+              <article class="lay-product-card">
+                <a href="{{ product.url }}" class="lay-product-card__link">
+                  <div class="lay-product-card__media">
+                    {% if product.image %}
+                      <img src="{{ product.image.url }}" alt="{{ product.name }}" class="lay-product-card__image">
+                    {% else %}
+                      <div class="lay-product-card__image" style="aspect-ratio:3/4;background:linear-gradient(135deg,#EDE8DF 0%,#d9d4cb 100%);display:flex;align-items:center;justify-content:center;color:#8a8680;font-family:'Noto Kufi Arabic',sans-serif;font-size:0.875rem;">
+                        {{ trans('search.image_placeholder') | default('صورة المنتج') }}
+                      </div>
+                    {% endif %}
+                    {% if product.has_sale_price %}
+                      <span class="lay-product-card__badge">{{ trans('common.sale') | default('تخفيض') }}</span>
+                    {% endif %}
+                  </div>
+                  <div class="lay-product-card__info">
+                    <h3 class="lay-product-card__name">{{ product.name }}</h3>
+                    <div class="lay-product-card__price">
+                      {% if product.has_sale_price %}
+                        <span class="lay-product-card__price--regular">{{ product.regular_price }}</span>
+                        <span class="lay-product-card__price--sale">{{ product.sale_price }}</span>
+                      {% else %}
+                        <span>{{ product.price }}</span>
+                      {% endif %}
+                    </div>
+                  </div>
+                </a>
+                <button class="lay-product-card__cta" onclick="salla.cart.addItem({ id: {{ product.id }} })">
+                  {{ trans('common.add_to_cart') | default('أضيفي للسلة') }}
+                </button>
+              </article>
+            {% endfor %}
+          </div>
+
+        {% else %}
+          {# ── Empty State ────────────────────────────────── #}
+          <div style="text-align:center;padding:var(--lay-space-16,4rem) var(--lay-space-6,1.5rem);">
+            <svg style="width:64px;height:64px;margin:0 auto var(--lay-space-6,1.5rem);color:#d9d4cb;" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/>
+            </svg>
+            <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:600;color:#0a0a0a;margin-bottom:var(--lay-space-4,1rem);">
+              {{ trans('search.no_results_title') | default('لا توجد نتائج') }}
+            </h2>
+            <p style="font-family:'Noto Kufi Arabic',sans-serif;font-size:1rem;color:#555;max-width:400px;margin:0 auto var(--lay-space-6,1.5rem);">
+              {{ trans('search.no_results_text') | default('لم نجد نتائج مطابقة لبحثك. جربي كلمات مختلفة أو تصفحي مجموعتنا.') }}
+            </p>
+            <a href="{{ url('products') }}" class="lay-btn lay-btn--primary">
+              {{ trans('search.browse_products') | default('تصفحي المجموعة') }}
+            </a>
+          </div>
+        {% endif %}
+
+      {% endif %}
+
+    </div>
+  </section>
+
+{% endblock %}

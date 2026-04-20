@@ -1,0 +1,40 @@
+{#
+  ============================================================================
+  Social Section — انضمي لمجتمعنا
+  ============================================================================
+#}
+<section class="lay-social">
+  <div class="lay-social__container">
+
+    <p class="lay-social__handle">
+      {{ trans('social.handle') | default('@liya.line') }}
+    </p>
+
+    <h2 class="lay-social__heading">
+      {{ trans('social.heading') | default('انضمي لمجتمعنا') }}
+    </h2>
+
+    <div class="lay-divider lay-divider--center"></div>
+
+    <div class="lay-social__media">
+      <img
+        src="{{ asset('images/instagram-grid.jpg') }}"
+        alt="{{ trans('social.image_alt') | default('مجتمع لاي لاين على انستقرام') }}"
+        class="lay-social__image"
+        loading="lazy"
+        width="1200"
+        height="800"
+      >
+    </div>
+
+    <a
+      href="{{ theme.settings.instagram_url | default('https://instagram.com/liya.line') }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="lay-btn lay-btn--dark"
+    >
+      {{ trans('social.follow_us') | default('تابعينا') }}
+    </a>
+
+  </div>
+</section>

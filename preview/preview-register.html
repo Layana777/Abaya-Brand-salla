@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إنشاء حساب — LAY LINE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Kufi+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles/app.css">
+  <link rel="stylesheet" href="preview-styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-icon.svg">
+  <style>.preview-placeholder{background:linear-gradient(135deg,#EDE8DF,#d9d4cb);display:flex;align-items:center;justify-content:center;color:#8a8680;font-family:'Noto Kufi Arabic',sans-serif;font-size:.875rem}</style>
+</head>
+<body class="lay-body" data-page="register">
+
+  <a href="#main-content" class="lay-skip-link">تخطي إلى المحتوى</a>
+
+  <!-- HEADER -->
+  <header class="lay-header" data-scroll="top"><div class="lay-header__container">
+<a href="preview.html" class="lay-header__logo"><img src="assets/images/logo-icon.svg" alt="LAY LINE" width="44" height="44"></a>
+<nav class="lay-header__nav"><ul class="lay-header__menu">
+<li><a href="preview.html" class="lay-header__link">الرئيسية</a></li>
+<li><a href="preview-products.html" class="lay-header__link">المتجر</a></li>
+<li><a href="preview-about.html" class="lay-header__link">عنّا</a></li>
+<li><a href="preview-contact.html" class="lay-header__link">تواصلي</a></li>
+</ul></nav>
+<div class="lay-header__actions">
+<a href="#" class="lay-lang">EN</a>
+<button type="button" class="lay-header__icon-btn" onclick="window.location='preview-search.html'"><svg class="lay-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg></button>
+<a href="preview-account.html" class="lay-header__icon-btn"><svg class="lay-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg></a>
+<a href="preview-cart.html" class="lay-header__icon-btn lay-header__cart"><svg class="lay-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg><span class="lay-header__cart-count">2</span></a>
+<button type="button" class="lay-header__burger" data-menu-toggle><span></span><span></span><span></span></button>
+</div></div>
+<div class="lay-mobile-menu" data-mobile-menu><nav><ul class="lay-mobile-menu__list">
+<li><a href="preview.html">الرئيسية</a></li><li><a href="preview-products.html">المتجر</a></li><li><a href="preview-about.html">عنّا</a></li><li><a href="preview-contact.html">تواصلي</a></li><li><a href="preview-account.html">حسابي</a></li>
+</ul></nav></div></header>
+
+  <main id="main-content" class="lay-main">
+    <section class="lay-auth">
+      <div class="lay-auth__card">
+        <img src="assets/images/logo-icon.svg" alt="LAY LINE" class="lay-auth__logo" width="60" height="60">
+        <h1 class="lay-auth__title">إنشاء حساب جديد</h1>
+        <p class="lay-auth__subtitle">انضمي لعائلة لاي لاين</p>
+
+        <form class="lay-form" onsubmit="event.preventDefault(); alert('تم إنشاء الحساب بنجاح!'); window.location='preview-account.html';">
+          <div class="lay-form-row">
+            <div class="lay-form-group">
+              <label class="lay-form-label" for="reg-first">الاسم الأول</label>
+              <input type="text" id="reg-first" class="lay-form-input" placeholder="لينا" required>
+            </div>
+            <div class="lay-form-group">
+              <label class="lay-form-label" for="reg-last">اسم العائلة</label>
+              <input type="text" id="reg-last" class="lay-form-input" placeholder="المطوع" required>
+            </div>
+          </div>
+          <div class="lay-form-group">
+            <label class="lay-form-label" for="reg-email">البريد الإلكتروني</label>
+            <input type="email" id="reg-email" class="lay-form-input" placeholder="example@email.com" required>
+          </div>
+          <div class="lay-form-group">
+            <label class="lay-form-label" for="reg-phone">رقم الجوال</label>
+            <input type="tel" id="reg-phone" class="lay-form-input" placeholder="05xxxxxxxx" required>
+          </div>
+          <div class="lay-form-group">
+            <label class="lay-form-label" for="reg-password">كلمة المرور</label>
+            <input type="password" id="reg-password" class="lay-form-input" placeholder="••••••••" required>
+          </div>
+          <div class="lay-form-group">
+            <label class="lay-form-label" for="reg-confirm">تأكيد كلمة المرور</label>
+            <input type="password" id="reg-confirm" class="lay-form-input" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="lay-btn lay-btn--primary lay-btn--block">إنشاء الحساب</button>
+        </form>
+
+        <p class="lay-auth__footer">عندك حساب؟ <a href="preview-login.html">تسجيل الدخول</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="lay-footer"><div class="lay-footer__container">
+<img src="assets/images/logo-icon-white.svg" alt="LAY LINE" class="lay-footer__logo" width="80" height="80" onerror="this.outerHTML='<span style=&quot;font-family:Playfair Display;font-size:2rem;color:#fff&quot;>L</span>';">
+<p class="lay-footer__brand-name">LAY LINE</p>
+<nav class="lay-footer__social"><a href="https://instagram.com/liya.line" target="_blank" class="lay-footer__link">انستقرام</a><a href="https://wa.me/966551234567" target="_blank" rel="noopener noreferrer" class="lay-footer__link">واتساب</a><a href="mailto:hello@layline.com" class="lay-footer__link">البريد الإلكتروني</a></nav>
+<div class="lay-divider lay-divider--center lay-divider--subtle"></div>
+<p class="lay-footer__copy">&copy; 2026 LAY LINE. جميع الحقوق محفوظة.</p>
+<p class="lay-footer__made">صُنع بكل حب <span class="lay-footer__heart">&#9829;</span></p>
+</div></footer>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
